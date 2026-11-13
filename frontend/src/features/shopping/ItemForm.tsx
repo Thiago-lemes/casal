@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -44,8 +45,15 @@ export function ItemForm({ initial = BLANK, submitLabel, pending, onSubmit, expa
       <div className={styles.top}>
         <TextField label={t('form.name')} value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} maxLength={120} required className={styles.name} />
         {!expanded && (
-          <Button type="submit" variant="primary" loading={pending} disabled={!v.name.trim() || quantity === undefined}>
-            {submitLabel}
+          <Button
+            type="submit"
+            variant="primary"
+            className={styles.round}
+            aria-label={submitLabel}
+            loading={pending}
+            disabled={!v.name.trim() || quantity === undefined}
+          >
+            <Plus size={22} aria-hidden="true" />
           </Button>
         )}
       </div>

@@ -10,6 +10,20 @@
   gap: var(--space-3);
 }
 
+/* cadastro rápido: campo arredondado e botão "+" redondo (alvo de 52 px) */
+.top .name input {
+  border-radius: var(--radius-pill);
+  padding-inline: var(--space-4);
+}
+
+.round {
+  width: 3.25rem;
+  min-width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
 .row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

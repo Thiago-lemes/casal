@@ -69,6 +69,7 @@ function GoalQuick({ goal, me }: { goal: Goal; me: Me }) {
   const open = goal.status === 'active'
   const marked = goal.progress.marked_today === true
   const showDays = goal.kind === 'habit' && goal.access === 'full' && open
+  const markLabel = t(marked ? 'mark.marked' : goal.kind === 'habit' ? 'mark.today' : 'card.markShared')
   const showActions = open && (actions.mark || actions.contribute)
 
   if (!showDays && !showActions) return null
@@ -78,11 +79,20 @@ function GoalQuick({ goal, me }: { goal: Goal; me: Me }) {
       {showActions && (
         <div className={styles.quickActions}>
           {actions.mark && (
-            <Chip pressed={goal.kind === 'habit' ? marked : undefined} disabled={marked || mark.isPending} onClick={() => mark.mutate(undefined)}>
-              {t(marked ? 'mark.marked' : goal.kind === 'habit' ? 'mark.today' : 'card.markShared')}
+            <Chip
+              pressed={goal.kind === 'habit' ? marked : undefined}
+              disabled={marked || mark.isPending}
+              aria-label={t('card.forGoal', { action: markLabel, title: goal.title })}
+              onClick={() => mark.mutate(undefined)}
+            >
+              {markLabel}
             </Chip>
           )}
-          {actions.contribute && <Chip onClick={() => setSaving(true)}>{t('card.saveAmount')}</Chip>}
+          {actions.contribute && (
+            <Chip aria-label={t('card.forGoal', { action: t('card.saveAmount'), title: goal.title })} onClick={() => setSaving(true)}>
+              {t('card.saveAmount')}
+            </Chip>
+          )}
         </div>
       )}
       {mark.error != null && (

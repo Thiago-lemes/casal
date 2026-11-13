@@ -48,6 +48,7 @@
     "archived": "Archived"
   },
   "card": {
+    "forGoal": "{{action}}: {{title}}",
     "markShared": "Mark",
     "saveAmount": "Save an amount",
     "weekDays": "Days of the week",

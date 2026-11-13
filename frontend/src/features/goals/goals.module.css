@@ -202,6 +202,11 @@
   gap: var(--space-2);
 }
 
+/* chip dentro de tile: fundo surface-2 para se ver sobre o card */
+.quickActions > button {
+  background: var(--color-surface-2);
+}
+
 .weekDays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

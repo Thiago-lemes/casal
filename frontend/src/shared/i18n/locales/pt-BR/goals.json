@@ -48,6 +48,7 @@
     "archived": "Arquivada"
   },
   "card": {
+    "forGoal": "{{action}}: {{title}}",
     "markShared": "Marcar",
     "saveAmount": "Guardar valor",
     "weekDays": "Dias da semana",

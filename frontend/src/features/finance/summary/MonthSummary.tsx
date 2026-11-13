@@ -81,6 +81,19 @@ export function MonthSummary({ ctx }: { ctx: Ctx }) {
             {scope === 'mine' && <p className={styles.hint}>{t('summary.mineHint')}</p>}
           </Card>
 
+          {scope === 'household' && s.paid_by && Object.keys(s.paid_by).length > 0 && (
+            <Card title={t('summary.paidBy')}>
+              <ul className={styles.list}>
+                {ctx.people.map((p) => (
+                  <li key={p.id} className={styles.item}>
+                    <span className={styles.itemTitle}>{p.id === ctx.me.id ? t('form.me') : nameOf(ctx, p.id)}</span>
+                    <span className={styles.money}>{formatBRL(s.paid_by?.[p.id] ?? 0, lang)}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+
           {s.total_cents === 0 && rows.length === 0 ? (
             <EmptyState title={t('summary.emptyTitle')} body={t('summary.emptyBody')} />
           ) : (
@@ -121,18 +134,6 @@ export function MonthSummary({ ctx }: { ctx: Ctx }) {
             </Card>
           )}
 
-          {scope === 'household' && s.paid_by && Object.keys(s.paid_by).length > 0 && (
-            <Card title={t('summary.paidBy')}>
-              <ul className={styles.list}>
-                {ctx.people.map((p) => (
-                  <li key={p.id} className={styles.item}>
-                    <span className={styles.itemTitle}>{p.id === ctx.me.id ? t('form.me') : nameOf(ctx, p.id)}</span>
-                    <span className={styles.money}>{formatBRL(s.paid_by?.[p.id] ?? 0, lang)}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
         </div>
       )}
     </div>

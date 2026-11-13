@@ -91,7 +91,7 @@ describe('GoalsPage', () => {
     expect(within(days).getAllByRole('listitem')).toHaveLength(7)
     expect(within(days).getAllByText(/não marcado/)).toHaveLength(6)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Marcar hoje' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Marcar hoje: Correr' }))
     await waitFor(() => expect(server.sent('POST', '/v1/goals/h/checkins')).toHaveLength(1))
   })
 
@@ -104,7 +104,7 @@ describe('GoalsPage', () => {
     await userEvent.click(await screen.findByRole('tab', { name: 'Minhas' }))
     await screen.findByRole('link', { name: /Correr/ })
     expect(screen.queryByRole('list', { name: 'Dias da semana' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Marcar hoje' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Marcar hoje/ })).not.toBeInTheDocument()
   })
 
   it('filtros são chips: trocar o tipo refaz a consulta', async () => {

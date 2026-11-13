@@ -80,3 +80,21 @@
   color: var(--color-danger);
   font-weight: 600;
 }
+
+/* Resumo em tiles lado a lado; abaixo de 20 rem por tile eles empilham. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.tiles > * {
+  min-width: 0;
+}
+
+@media (min-width: 62rem) {
+  .wide {
+    grid-column: span 2;
+  }
+}

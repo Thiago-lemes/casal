@@ -66,7 +66,7 @@ export function MonthSummary({ ctx }: { ctx: Ctx }) {
       )}
 
       {s && cmp && (
-        <>
+        <div className={local.tiles}>
           <Card title={scope === 'mine' ? t('summary.totalMine') : t('summary.total')}>
             <p className={local.total}>{formatBRL(s.total_cents, lang)}</p>
             <p className={local.compare}>
@@ -84,7 +84,7 @@ export function MonthSummary({ ctx }: { ctx: Ctx }) {
           {s.total_cents === 0 && rows.length === 0 ? (
             <EmptyState title={t('summary.emptyTitle')} body={t('summary.emptyBody')} />
           ) : (
-            <Card title={t('summary.byCategory')}>
+            <Card title={t('summary.byCategory')} className={local.wide}>
               <ul className={local.bars}>
                 {rows.map((r) => (
                   <BudgetBar
@@ -133,7 +133,7 @@ export function MonthSummary({ ctx }: { ctx: Ctx }) {
               </ul>
             </Card>
           )}
-        </>
+        </div>
       )}
     </div>
   )

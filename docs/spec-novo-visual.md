@@ -533,3 +533,10 @@ O que a V3 a V6 entregaram (e o que ficou de fora):
 - **Movimento (V5):** cascata de 500 ms nos blocos de cada tela, troca de tema em 320 ms, barras que crescem da base, faixas que enchem da esquerda, indicador do menu que desliza (280 ms), pulso do horário do "próximo" só nos últimos 15 min; "menos movimento" também zera atrasos.
 - **Fora, de propósito ou por falta de dado:** o "pop" do selo do sino ao aumentar; "A semana dos dois" com duas séries (adiado); filtro "Enviados" em Lembretes; abas e blocos de Finanças, Semana (grade de sete dias), Notas (nota aberta ao lado) e Metas reorganizados como no canvas; chips "Adiar" por linha em Lembretes. Esses pontos pedem conferência lado a lado com o canvas, que não foi possível sem navegador.
 - Verificado: 58 arquivos, 485 testes, `tsc` e `vite build` passando.
+
+Conferência no navegador (13 de novembro de 2026), com um Chrome controlado por script, dados de API simulados e o canvas renderizado localmente:
+
+- **Comparadas com o protótipo e ajustadas:** Hoje, Lembretes, Tarefas, Casa, Perfil e Compras no desktop (tiles em fileiras, quadro de três colunas, formulário fixo em Lembretes, atalhos em Casa, miniaturas de tema, card "Terminou a compra?"). Notas ganhou `Check` e `Tag` de visibilidade.
+- **Ainda sem comparação com o protótipo, só com os tokens novos:** Semana (grade de sete dias), Notas (nota aberta ao lado da grade), Finanças (card de acerto e barra 50/50) e Metas. Foram vistas apenas com dados vazios.
+- Detalhes do protótipo que a API não entrega continuam fora (ver "Diferenças entre protótipo e dados").
+

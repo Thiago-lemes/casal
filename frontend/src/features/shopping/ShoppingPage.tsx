@@ -134,6 +134,15 @@ export function ShoppingPage({ onRegisterExpense }: Props = {}) {
         )}
       </div>
 
+      {!market && onRegisterExpense && bought.length > 0 && (
+        <Card tone="hot" title={t('finish.title')} className={styles.finish}>
+          <p>{t('finish.body')}</p>
+          <Button variant="primary" tone="onAccent" onClick={onRegisterExpense}>
+            {t('finish.action')}
+          </Button>
+        </Card>
+      )}
+
       {market && onRegisterExpense && (
         <div className={styles.restock}>
           <Button variant="primary" onClick={onRegisterExpense}>

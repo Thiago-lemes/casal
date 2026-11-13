@@ -118,3 +118,8 @@
   color: var(--color-text-soft);
   font-size: var(--text-sm);
 }
+
+.vis {
+  align-self: flex-start;
+  gap: var(--space-2);
+}

@@ -1,6 +1,6 @@
 import { Pin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { VISIBILITY_ICONS } from '@/shared/ui/VisibilityPicker'
+import { Check, Tag } from '@/design-system'
 import type { Note } from './api'
 import styles from './NoteCard.module.css'
 
@@ -18,7 +18,6 @@ type Props = {
 /** Uma anotação: título, um pedaço do conteúdo e quem vê. A lista pode ser marcada direto no cartão. */
 export function NoteCard({ note, mine, canEdit, onOpen, onTogglePin, onToggleItem }: Props) {
   const { t } = useTranslation('notes')
-  const Icon = VISIBILITY_ICONS[note.visibility]
   const items = note.items ?? []
   const title = note.title || t('card.untitled')
 
@@ -46,10 +45,10 @@ export function NoteCard({ note, mine, canEdit, onOpen, onTogglePin, onToggleIte
         <ul className={styles.items}>
           {items.slice(0, MAX_ITEMS).map((it, i) => (
             <li key={i}>
-              <label className={styles.item} data-done={it.done || undefined}>
-                <input type="checkbox" checked={it.done} disabled={!canEdit} onChange={() => onToggleItem(i)} />
+              <div className={styles.item} data-done={it.done || undefined}>
+                <Check checked={it.done} disabled={!canEdit} label={it.text} onCheckedChange={() => onToggleItem(i)} />
                 <span>{it.text}</span>
-              </label>
+              </div>
             </li>
           ))}
           {items.length > MAX_ITEMS && <li className={styles.more}>{t('card.more', { count: items.length - MAX_ITEMS })}</li>}
@@ -64,11 +63,10 @@ export function NoteCard({ note, mine, canEdit, onOpen, onTogglePin, onToggleIte
         </ul>
       )}
 
-      <p className={styles.meta}>
-        <Icon size={16} aria-hidden="true" />
+      <Tag variant={note.visibility === 'private' ? 'me' : note.visibility === 'view' ? 'partner' : 'default'} className={styles.vis}>
         <span>{t(`card.visibility.${note.visibility}`)}</span>
         {!mine && <span>{t('card.by', { name: note.owner_name })}</span>}
-      </p>
+      </Tag>
     </li>
   )
 }

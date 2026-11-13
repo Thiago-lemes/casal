@@ -31,9 +31,19 @@
 }
 
 .lists {
-  display: grid;
-  gap: var(--space-4);
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.lists > * {
+  flex: 1 1 17.5rem;
+  min-width: 0;
+}
+
+.finish {
+  gap: var(--space-3);
 }
 
 .skeletons {
@@ -123,7 +133,7 @@ button.name:hover {
   .page {
     padding: var(--space-5);
     gap: var(--space-5);
-    max-width: 64rem;
+    padding: var(--space-3) var(--space-6) var(--space-6) var(--space-4);
   }
 
   .hero {
@@ -135,8 +145,10 @@ button.name:hover {
   
 }
 
-@media (min-width: 64rem) {
-  .page:not([data-market]) .lists {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+
+@media (min-width: 48rem) {
+  .lists {
+    gap: var(--space-4);
   }
 }

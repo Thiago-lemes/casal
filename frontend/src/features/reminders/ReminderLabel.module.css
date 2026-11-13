@@ -4,7 +4,7 @@
   margin-bottom: var(--space-3);
 }
 
-/* a etiqueta recortada: um entalhe no meio da borda de entrada, sem borda colorida */
+/* uma linha de tile: hora em destaque, texto e ações */
 .label {
   position: relative;
   display: grid;
@@ -12,11 +12,9 @@
   gap: var(--space-3);
   min-height: 0;
   overflow: hidden;
-  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  padding: var(--space-4);
   background: var(--color-surface);
-  border-radius: var(--radius-m);
-  -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 97%, #000 100%);
-  mask: radial-gradient(circle 9px at 0 50%, transparent 97%, #000 100%);
+  border-radius: var(--radius-l);
 }
 
 .time {
@@ -38,7 +36,7 @@
 }
 
 .time[data-late] {
-  color: var(--color-accent-text);
+  color: var(--color-danger);
 }
 
 .body {
@@ -60,7 +58,7 @@
 }
 
 .late {
-  color: var(--color-accent-text);
+  color: var(--color-danger);
   font-weight: 600;
 }
 

@@ -59,7 +59,7 @@ export function NotesPage({ me }: { me: { id: string } }) {
           <h1 className={styles.title}>{t('title')}</h1>
           {notes.isSuccess && <p className={styles.count}>{t('count', { count: all.length })}</p>}
         </div>
-        <Button variant="primary" className={styles.cta} onClick={() => setEditing('new')}>
+        <Button variant="primary" onClick={() => setEditing('new')}>
           {t('new')}
         </Button>
       </header>

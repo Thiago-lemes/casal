@@ -103,9 +103,7 @@ describe('literais de cor fora dos tokens', () => {
    * O teste falha se um arquivo daqui ficar limpo (tire-o da lista) ou se um arquivo novo trouxer #hex.
    */
   const PENDENTES = [
-    'features/auth/AuthPage.module.css',
     'features/admin/Admin.module.css',
-    'features/reminders/ReminderLabel.module.css',
   ]
 
   function cssFiles(dir: string): string[] {

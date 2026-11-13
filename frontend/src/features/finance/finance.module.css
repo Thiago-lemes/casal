@@ -61,7 +61,7 @@
 
 .notice {
   padding: var(--space-3) var(--space-4);
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
   border-radius: var(--radius-m);
   font-weight: 500;
 }

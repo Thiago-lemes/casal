@@ -20,7 +20,6 @@
   --text-3xl: 2.5rem; /* 40: número grande de tile */
   --text-4xl: 3rem; /* 48: valor do acerto no desktop */
   --text-day: 5.5rem; /* 88 no celular, 104 no desktop: dia do mês em Hoje */
-  --text-date: 3.5rem; /* legado: sai quando a tela Hoje usar --text-day (entrega V3a) */
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -212,25 +211,11 @@
   --color-ok: var(--c-ok);
   --color-on-dark: #f1f2f4; /* texto sobre tinta escura fixa, nos dois temas */
   --color-accent-ink: #0b1230; /* tinta fixa sobre o laranja: botão escuro do card "próximo" */
-
-  /*
-   * Papéis legados. Os módulos ainda os leem; saem junto com o trabalho de cada tela
-   * (Shell na V2, páginas na V3). Não use em código novo.
-   */
-  --color-accent-wash: var(--c-surface-2);
-  --color-hero: var(--c-surface);
-  --color-on-hero: var(--c-ink);
-  --color-hero-hover: var(--c-surface-2);
-  --color-cta: var(--c-orange);
-  --color-on-cta: var(--c-on-orange);
-  --color-cta-hover: var(--c-orange-press);
-  --color-on-person: var(--c-on-blue);
 }
 
 @media (min-width: 48rem) {
   :root {
     --text-2xl: 2.125rem;
     --text-day: 6.5rem;
-    --text-date: 4.5rem;
   }
 }

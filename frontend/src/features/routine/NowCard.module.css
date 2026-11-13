@@ -11,12 +11,12 @@
 
 .tone[data-tone='me'] {
   --avatar-bg: var(--color-person-a);
-  --avatar-fg: var(--color-on-person);
+  --avatar-fg: var(--color-on-signal);
 }
 
 .tone[data-tone='partner'] {
   --avatar-bg: var(--color-person-b);
-  --avatar-fg: var(--color-on-person);
+  --avatar-fg: var(--color-on-signal);
 }
 
 .name {

@@ -51,7 +51,7 @@ export function RemindersPage({ me, partner }: Props) {
           <h1 className={styles.title}>{t('title')}</h1>
           {reminders.isSuccess && <p className={styles.count}>{t('pendingCount', { count: pending.length })}</p>}
         </div>
-        <Button variant="primary" className={styles.cta} onClick={() => setComposing(true)}>
+        <Button variant="primary" onClick={() => setComposing(true)}>
           {t('new')}
         </Button>
       </header>

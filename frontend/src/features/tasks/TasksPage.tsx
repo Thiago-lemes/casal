@@ -61,7 +61,7 @@ export function TasksPage({ me, people }: { me: Me; people: Person[] }) {
           <h1 className={styles.title}>{t('title')}</h1>
           {open.isSuccess && <p className={styles.count}>{t('openCount', { count: openCount })}</p>}
         </div>
-        <Button variant="primary" className={styles.cta} onClick={() => setComposing(true)}>
+        <Button variant="primary" onClick={() => setComposing(true)}>
           {t('new')}
         </Button>
       </header>

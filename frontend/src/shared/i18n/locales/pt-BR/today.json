@@ -26,7 +26,8 @@
     "inOneHour": "Daqui a 1 hora",
     "tonight": "Hoje à noite",
     "tomorrowMorning": "Amanhã de manhã",
-    "create": "Criar lembrete"
+    "create": "Criar lembrete",
+    "partnerNotified": "{{name}} recebe o aviso mesmo com o app fechado."
   },
   "loadError": "Não deu para carregar os lembretes",
   "listTitle": "Para fazer",
@@ -39,7 +40,8 @@
     "title": "O dia",
     "label": "{{done}} de {{total}} lembretes de hoje resolvidos",
     "caption": "{{done}} de {{total}} resolvidos",
-    "clear": "Nada marcado para hoje"
+    "clear": "Nada marcado para hoje",
+    "done": "feitos"
   },
   "calendar": {
     "prev": "Mês anterior",
@@ -59,5 +61,10 @@
     "complete": "Concluir tarefa: {{title}}",
     "late": "Atrasada"
   },
-  "seeAll": "Ver todos"
+  "seeAll": "Ver todos",
+  "next": {
+    "label": "Próximo",
+    "done": "Feito",
+    "snooze": "Adiar 1 h"
+  }
 }

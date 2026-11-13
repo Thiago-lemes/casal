@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Button, EmptyState, Skeleton } from '@/design-system'
+import { Button, Card, EmptyState, Ring, Skeleton } from '@/design-system'
 import { useMe } from '@/features/auth/hooks'
 import { TodayBills } from '@/features/finance/bills/TodayBills'
 import { TodayGoals } from '@/features/goals/TodayGoals'
@@ -13,11 +13,10 @@ import { tasksForToday } from '@/features/tasks/today'
 import { useTaskActions, useTasks } from '@/features/tasks/hooks'
 import { useReminderActions, useReminders } from '@/features/reminders/hooks'
 import { busyDays, dayStats, weekSeries } from '@/features/reminders/stats'
-import { formatLongDate } from '@/shared/lib/time'
+import { formatLongDate, formatTime } from '@/shared/lib/time'
 import { useModuleEnabled } from '@/shared/modules/hooks'
 import { TourSection } from './TourSection'
 import { TodayTasks } from './widgets/TodayTasks'
-import { DayRing } from './widgets/DayRing'
 import { MonthCalendar } from './widgets/MonthCalendar'
 import { WeekBars } from './widgets/WeekBars'
 import styles from './TodayPage.module.css'
@@ -51,41 +50,54 @@ export function TodayPage() {
   const partner = household.members.find((m) => m.id !== me.id)
   const { weekday, day, month } = formatLongDate(new Date(), i18n.language, me.timezone)
   const dueTotal = stats.doneToday + stats.dueToday
+  const progressTotal = stats.progress === null ? 0 : dueTotal
+  // o "próximo": o lembrete mais cedo que cabe a esta pessoa resolver
+  const next = pending.find((r) => r.recipient_id === me.id)
 
   return (
     <>
       <TourSection me={me} hasPartner={Boolean(partner)} composing={composing} />
       <div className={styles.page}>
       <header className={styles.day}>
-        <div className={styles.dayTop}>
+        <div className={styles.dayText}>
           <p className={styles.date}>
             <span className={styles.weekday}>{weekday}</span>
-            <br />
-            {day} {month}
+            <span className={styles.dayNumber}>{day}</span>
+            <span className={styles.month}>{month}</span>
           </p>
-          <Button variant="primary" className={styles.cta} data-tour="new-reminder" onClick={() => setComposing(true)}>
-            {t('newReminder')}
-          </Button>
+          <p className={styles.greeting}>{t('greeting', { name: me.name })}</p>
         </div>
-        <p className={styles.greeting}>{t('greeting', { name: me.name })}</p>
-        <dl className={styles.counts}>
-          <div>
-            <dt>{t('counts.pending')}</dt>
-            <dd>{stats.pending}</dd>
-          </div>
-          <div>
-            <dt>{t('counts.overdue')}</dt>
-            <dd>{stats.overdue}</dd>
-          </div>
-          <div>
-            <dt>{t('counts.done')}</dt>
-            <dd>{stats.doneToday}</dd>
-          </div>
-        </dl>
+        {progressTotal > 0 ? (
+          <Ring
+            className={styles.ring}
+            done={stats.doneToday}
+            total={dueTotal}
+            label={t('ring.label', { done: stats.doneToday, total: dueTotal })}
+            caption={t('ring.done')}
+          />
+        ) : (
+          <p className={styles.clear}>{t('ring.clear')}</p>
+        )}
       </header>
 
-      <div className={styles.ring}>
-        <DayRing progress={stats.progress} done={stats.doneToday} total={dueTotal} />
+      {next && (
+        <Card tone="hot" title={t('next.label')} className={styles.next} aside={<span className={styles.nextTime}>{formatTime(next.remind_at, i18n.language, me.timezone)}</span>}>
+          <p className={styles.nextTitle}>{next.body}</p>
+          <div className={styles.nextActions}>
+            <Button variant="primary" tone="onAccent" loading={actions.resolve.isPending} onClick={() => actions.resolve.mutate(next.id, { onSuccess: () => void actions.refresh() })}>
+              {t('next.done')}
+            </Button>
+            <Button variant="secondary" tone="onAccent" onClick={() => actions.snooze.mutate({ id: next.id, minutes: 60 }, { onSuccess: () => void actions.refresh() })}>
+              {t('next.snooze')}
+            </Button>
+          </div>
+        </Card>
+      )}
+
+      <div className={styles.newRow}>
+        <Button variant="primary" data-tour="new-reminder" onClick={() => setComposing(true)}>
+          {t('newReminder')}
+        </Button>
       </div>
 
       <section className={styles.list} data-tour="today-list" aria-live="polite" aria-label={t('listTitle')}>

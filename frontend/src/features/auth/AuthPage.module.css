@@ -1,33 +1,33 @@
+/* celular: uma coluna centrada; desktop: formulário à esquerda e o painel laranja à direita */
 .page {
   min-height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr;
-}
-
-/* faixa azul-tinta da marca, igual nos dois temas; a logo fica centralizada nela */
-.band {
-  display: grid;
-  place-items: center;
-  background: #12204a;
-  padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-5) var(--space-6);
-}
-
-.brand {
-  width: min(100%, 15rem);
 }
 
 .form {
   display: grid;
-  align-content: start;
+  align-content: center;
   gap: var(--space-4);
   width: 100%;
   max-width: 26rem;
-  padding: var(--space-6) var(--space-5);
+  min-height: 100dvh;
+  padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-5) var(--space-6);
   margin-inline: auto;
 }
 
+.logo {
+  height: 3.25rem;
+  justify-self: start;
+}
+
 .title {
-  font-size: var(--text-2xl);
+  font-size: 2.375rem;
+  line-height: 1.05;
+}
+
+.tagline {
+  color: var(--color-text-soft);
+  font-size: var(--text-md);
 }
 
 .error {
@@ -39,25 +39,70 @@
   color: var(--color-text-soft);
 }
 
-@media (min-width: 48rem) {
-  .page {
-    grid-template-rows: none;
-    grid-template-columns: minmax(18rem, 5fr) 6fr;
-  }
-  .band {
-    padding: var(--space-7);
-  }
-  .brand {
-    width: min(100%, 26rem);
-  }
-  .form {
-    align-self: center;
-    padding: var(--space-7);
-  }
-}
-
 /* a promessa de privacidade fica à vista antes de criar a conta */
 .privacy {
   font-size: var(--text-sm);
   color: var(--color-text-soft);
+}
+
+.panel {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+
+  .form {
+    min-height: 0;
+    align-self: center;
+    margin-inline: auto;
+    padding: var(--space-6);
+    max-width: 28rem;
+  }
+
+  .logo {
+    height: 2.125rem;
+  }
+
+  .title {
+    font-size: 2.75rem;
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  .panel {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-5);
+    min-height: calc(100dvh - 2 * var(--space-4));
+    padding: var(--space-7);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-radius: var(--radius-2xl);
+  }
+
+  .mark {
+    width: min(100%, 13.75rem);
+    height: auto;
+  }
+
+  .call {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .callBody {
+    max-width: 28rem;
+    font-size: var(--text-md);
+  }
 }

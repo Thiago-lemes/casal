@@ -51,7 +51,7 @@ const PAD = 6
 const MASCOT_SIZE = 96
 const SPARKS = 8
 const CONFETTI = 30
-const CONFETTI_COLORS = ['var(--color-accent)', 'var(--color-hero)', '#fff6ee', '#6d8bff', '#f98a42']
+const CONFETTI_COLORS = ['var(--color-accent)', 'var(--color-surface-2)', '#fff6ee', '#6d8bff', '#f98a42']
 
 /** O primeiro elemento com esse `data-tour` que ocupa lugar na tela (a mesma peça pode existir escondida em outro layout). */
 function findTarget(name: string): Element | null {

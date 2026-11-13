@@ -74,6 +74,8 @@ export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
           options={choices.map((c) => ({ value: c, label: t(`composer.${c}`) }))}
         />
 
+        {partner && recipient === partner.id && <p className={styles.note}>{t('composer.partnerNotified', { name: partner.name })}</p>}
+
         {actions.create.isError && (
           <p className={styles.error} role="alert">
             {errorMessage(tc, actions.create.error)}
@@ -84,7 +86,7 @@ export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
           <DialogClose asChild>
             <Button variant="quiet">{tc('actions.cancel')}</Button>
           </DialogClose>
-          <Button type="submit" variant="primary" loading={actions.create.isPending}>
+          <Button type="submit" variant="primary" size="large" loading={actions.create.isPending}>
             {t('composer.create')}
           </Button>
         </div>

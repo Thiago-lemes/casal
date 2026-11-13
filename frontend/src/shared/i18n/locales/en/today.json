@@ -26,7 +26,8 @@
     "inOneHour": "In 1 hour",
     "tonight": "Tonight",
     "tomorrowMorning": "Tomorrow morning",
-    "create": "Create reminder"
+    "create": "Create reminder",
+    "partnerNotified": "{{name}} gets the alert even with the app closed."
   },
   "loadError": "Could not load your reminders",
   "listTitle": "To do",
@@ -39,7 +40,8 @@
     "title": "The day",
     "label": "{{done}} of {{total}} reminders for today resolved",
     "caption": "{{done}} of {{total}} resolved",
-    "clear": "Nothing set for today"
+    "clear": "Nothing set for today",
+    "done": "done"
   },
   "calendar": {
     "prev": "Previous month",
@@ -59,5 +61,10 @@
     "complete": "Finish task: {{title}}",
     "late": "Overdue"
   },
-  "seeAll": "See all"
+  "seeAll": "See all",
+  "next": {
+    "label": "Next up",
+    "done": "Done",
+    "snooze": "Snooze 1 h"
+  }
 }

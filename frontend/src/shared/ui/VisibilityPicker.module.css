@@ -33,7 +33,7 @@
 
 .option:has(input:checked) {
   border-color: var(--color-accent);
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
 }
 
 .option:has(input:disabled) {

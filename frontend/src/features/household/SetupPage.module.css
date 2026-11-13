@@ -10,10 +10,6 @@
   display: grid;
   justify-items: start;
   gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--color-hero);
-  color: var(--color-on-hero);
-  border-radius: var(--radius-l);
 }
 
 .mascot {

@@ -45,7 +45,7 @@
 .chip:has(input:checked),
 .day:has(input:checked) {
   border-color: var(--color-accent);
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
   font-weight: 600;
 }
 

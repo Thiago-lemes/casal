@@ -13,10 +13,6 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-5);
-  background: var(--color-hero);
-  color: var(--color-on-hero);
-  border-radius: var(--radius-l);
 }
 
 .heroText {
@@ -26,23 +22,19 @@
 }
 
 .title {
-  font-size: var(--text-date);
-  line-height: 0.95;
+  font-size: var(--text-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
-.hero .cta {
-  background: var(--color-cta);
-  --cta-hover-bg: var(--color-cta-hover);
-  color: var(--color-on-cta);
-}
 
 .heroMeta {
   font-weight: 600;
 }
 
 .back {
-  color: var(--color-on-hero);
+  color: var(--color-text);
   font-weight: 600;
 }
 
@@ -101,7 +93,7 @@
 
 .notice {
   padding: var(--space-3) var(--space-4);
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
   border-radius: var(--radius-m);
   font-weight: 500;
 }
@@ -277,7 +269,7 @@
 }
 
 .mark[aria-pressed='true'] {
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
   color: var(--color-accent-text);
   border-color: var(--color-accent-text);
   opacity: 1;
@@ -338,7 +330,7 @@
 }
 
 .dayPick:has(input:checked) {
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
   border-color: var(--color-accent-text);
   color: var(--color-accent-text);
 }
@@ -405,7 +397,7 @@
 
 .choice[aria-pressed='true'] {
   border-color: var(--color-accent-text);
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
 }
 
 .choice strong {
@@ -437,7 +429,6 @@
   }
 
   .hero {
-    padding: var(--space-6);
   }
 
   .cards {
@@ -468,7 +459,7 @@
 }
 
 .homeLink:hover {
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
 }
 
 .homeName {

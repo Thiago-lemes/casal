@@ -79,7 +79,7 @@ export function RoutinePage({ me, people }: { me: Me; people: Person[] }) {
           <h1 className={styles.title}>{t('title')}</h1>
           <p className={styles.range}>{label}</p>
         </div>
-        <Button variant="primary" className={styles.cta} onClick={() => setEditing('new')}>
+        <Button variant="primary" onClick={() => setEditing('new')}>
           {t('new')}
         </Button>
       </header>

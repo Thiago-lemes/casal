@@ -32,11 +32,11 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   return (
     <main className={styles.page}>
-      <div className={styles.band}>
-        <Logo className={styles.brand} tone="onDark" title={APP_NAME} />
-      </div>
       <form className={styles.form} onSubmit={submit}>
+        <Logo className={styles.logo} title={APP_NAME} />
         <h1 className={styles.title}>{t(`${mode}.title`)}</h1>
+        {/* celular: a chamada fica sob o título; no desktop ela mora no painel laranja */}
+        <p className={styles.tagline}>{t('tagline')}</p>
         {mode === 'register' && (
           <TextField
             label={t('fields.name')}
@@ -81,7 +81,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             {errorMessage(tc, action.error)}
           </p>
         )}
-        <Button type="submit" variant="primary" loading={action.isPending}>
+        <Button type="submit" variant="primary" size="large" loading={action.isPending}>
           {t(`${mode}.submit`)}
         </Button>
         {mode === 'register' && <p className={styles.privacy}>{t('register.privacy')}</p>}
@@ -89,6 +89,11 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           {t(`${mode}.switch`)} <Link to={mode === 'login' ? '/register' : '/login'}>{t(`${mode}.switchAction`)}</Link>
         </p>
       </form>
+      <aside className={styles.panel} aria-hidden="true">
+        <Logo variant="mark" tone="onAccent" className={styles.mark} />
+        <p className={styles.call}>{t('tagline')}</p>
+        <p className={styles.callBody}>{t('taglineBody')}</p>
+      </aside>
     </main>
   )
 }

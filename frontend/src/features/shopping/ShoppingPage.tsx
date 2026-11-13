@@ -84,7 +84,7 @@ export function ShoppingPage({ onRegisterExpense }: Props = {}) {
           <h1 className={styles.title}>{market ? t('market.title') : t('title')}</h1>
           {list.isSuccess && <p className={styles.count}>{t('count', { count: openCount })}</p>}
         </div>
-        <Button variant="primary" className={styles.cta} onClick={() => setMarket(!market)} aria-pressed={market}>
+        <Button variant="primary" onClick={() => setMarket(!market)} aria-pressed={market}>
           {market ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}
           {market ? t('market.exit') : t('market.enter')}
         </Button>

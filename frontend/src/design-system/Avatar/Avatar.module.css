@@ -16,7 +16,7 @@
 /* quem usa o app */
 .me {
   background: var(--avatar-bg, var(--color-person-a));
-  color: var(--avatar-fg, var(--color-on-person-a));
+  color: var(--avatar-fg, var(--color-on-signal));
 }
 
 /* o parceiro */

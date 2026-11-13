@@ -78,6 +78,42 @@ describe('GoalsPage', () => {
     expect(server.calls.filter((c) => c.url.startsWith('/v1/goals?')).some((c) => c.url.includes('scope=mine'))).toBe(false)
   })
 
+  it('hábito: sete dias da semana (marcados com texto) e chip Marcar hoje, que chama a mesma ação da meta', async () => {
+    const server = fakeServer({
+      'GET /v1/modules': on,
+      'GET /v1/goals': [goal({ id: 'h' })],
+      'GET /v1/goals/h/history': { from: '2026-11-02', to: '2026-11-08', days: [{ day: '2026-11-03', by: ['me'], counted: true }], periods: [] },
+      'POST /v1/goals/h/checkins': { created: true, goal: goal({ id: 'h' }) },
+    })
+    page()
+    const days = await screen.findByRole('list', { name: 'Dias da semana' })
+    expect(await within(days).findByText(/terça-feira, marcado/)).toBeInTheDocument()
+    expect(within(days).getAllByRole('listitem')).toHaveLength(7)
+    expect(within(days).getAllByText(/não marcado/)).toHaveLength(6)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Marcar hoje' }))
+    await waitFor(() => expect(server.sent('POST', '/v1/goals/h/checkins')).toHaveLength(1))
+  })
+
+  it('quem só lê a meta do parceiro não vê dias nem ações no cartão', async () => {
+    fakeServer({
+      'GET /v1/modules': on,
+      'GET /v1/goals': [goal({ id: 'v', owner_id: 'bia', created_by: 'bia', visibility: 'view', access: 'view', can_edit: false })],
+    })
+    page()
+    await userEvent.click(await screen.findByRole('tab', { name: 'Minhas' }))
+    await screen.findByRole('link', { name: /Correr/ })
+    expect(screen.queryByRole('list', { name: 'Dias da semana' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Marcar hoje' })).not.toBeInTheDocument()
+  })
+
+  it('filtros são chips: trocar o tipo refaz a consulta', async () => {
+    const server = fakeServer({ 'GET /v1/modules': on, 'GET /v1/goals': [goal()], 'GET /v1/goals/g1/history': { from: '', to: '', days: [], periods: [] } })
+    page()
+    await userEvent.click(await screen.findByRole('radio', { name: 'Financeira' }))
+    await waitFor(() => expect(server.calls.some((c) => c.url.includes('kind=financial'))).toBe(true))
+  })
+
   it('splitMine: do casal fica de fora; view vai para as compartilhadas', () => {
     const r = splitMine([goal({ id: '1' }), goal({ id: '2', access: 'view', owner_id: BIA.id }), goal({ id: '3', scope: 'household' })])
     expect(r.own.map((g) => g.id)).toEqual(['1'])

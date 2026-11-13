@@ -48,6 +48,11 @@
     "archived": "Arquivada"
   },
   "card": {
+    "markShared": "Marcar",
+    "saveAmount": "Guardar valor",
+    "weekDays": "Dias da semana",
+    "dayMarked": "marcado",
+    "dayNotMarked": "não marcado",
     "due": "Prazo: {{date}}",
     "readyToComplete": "Pronta para concluir",
     "sharedBy": "Compartilhada por {{name}}",

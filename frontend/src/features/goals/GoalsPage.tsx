@@ -1,7 +1,7 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, EmptyState, Skeleton, Tabs } from '@/design-system'
+import { Button, ChoiceGroup, EmptyState, Skeleton, Tabs } from '@/design-system'
 import { errorMessage } from '@/shared/api/errorMessage'
 import { useModuleEnabled } from '@/shared/modules/hooks'
 import type { Goal, GoalQuery, Kind, Status } from './api'
@@ -31,8 +31,6 @@ export function GoalsPage({ ctx, finance }: { ctx: Ctx; finance?: FinanceOptions
   const [tab, setTab] = useState<Tab>('household')
   const [kind, setKind] = useState<Kind | ''>('')
   const [status, setStatus] = useState<Status>('active')
-  const kindId = useId()
-  const statusId = useId()
 
   // "Minhas" pede tudo que a pessoa vê e separa no cliente: as pessoais do parceiro (`view`) só vêm sem `scope`
   const query: GoalQuery = { scope: tab === 'household' ? 'household' : undefined, kind: kind || undefined, status }
@@ -83,31 +81,18 @@ export function GoalsPage({ ctx, finance }: { ctx: Ctx; finance?: FinanceOptions
         >
           <div className={styles.stack}>
             <div className={styles.filters}>
-              <div className={styles.field}>
-                <label htmlFor={kindId} className={styles.label}>
-                  {t('filters.kind')}
-                </label>
-                <select id={kindId} className={styles.select} value={kind} onChange={(e) => setKind(e.target.value as Kind | '')}>
-                  <option value="">{t('filters.allKinds')}</option>
-                  {KINDS.map((k) => (
-                    <option key={k} value={k}>
-                      {t(`kind.${k}`)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className={styles.field}>
-                <label htmlFor={statusId} className={styles.label}>
-                  {t('filters.status')}
-                </label>
-                <select id={statusId} className={styles.select} value={status} onChange={(e) => setStatus(e.target.value as Status)}>
-                  {STATUSES.map((s) => (
-                    <option key={s} value={s}>
-                      {t(`filters.${s}`)}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <ChoiceGroup
+                legend={t('filters.kind')}
+                options={[{ value: '' as Kind | '', label: t('filters.allKinds') }, ...KINDS.map((k) => ({ value: k as Kind | '', label: t(`kind.${k}`) }))]}
+                value={kind}
+                onChange={setKind}
+              />
+              <ChoiceGroup
+                legend={t('filters.status')}
+                options={STATUSES.map((st) => ({ value: st, label: t(`filters.${st}`) }))}
+                value={status}
+                onChange={setStatus}
+              />
             </div>
 
             {list.isPending && (
@@ -142,7 +127,7 @@ export function GoalsPage({ ctx, finance }: { ctx: Ctx; finance?: FinanceOptions
               <ul className={styles.cards}>
                 {shown.map((g) => (
                   <li key={g.id}>
-                    <GoalCard goal={g} people={ctx.people} />
+                    <GoalCard goal={g} people={ctx.people} me={ctx.me} />
                   </li>
                 ))}
               </ul>
@@ -154,7 +139,7 @@ export function GoalsPage({ ctx, finance }: { ctx: Ctx; finance?: FinanceOptions
                 <ul className={styles.cards}>
                   {shared.map((g) => (
                     <li key={g.id}>
-                      <GoalCard goal={g} people={ctx.people} />
+                      <GoalCard goal={g} people={ctx.people} me={ctx.me} />
                     </li>
                   ))}
                 </ul>

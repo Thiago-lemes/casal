@@ -48,6 +48,11 @@
     "archived": "Archived"
   },
   "card": {
+    "markShared": "Mark",
+    "saveAmount": "Save an amount",
+    "weekDays": "Days of the week",
+    "dayMarked": "marked",
+    "dayNotMarked": "not marked",
     "due": "Due: {{date}}",
     "readyToComplete": "Ready to complete",
     "sharedBy": "Shared by {{name}}",

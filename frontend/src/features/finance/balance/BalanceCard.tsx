@@ -59,7 +59,7 @@ export function BalanceCard({ ctx }: { ctx: Ctx }) {
 
   return (
     <div className={styles.stack}>
-      <Card title={t('balance.title')}>
+      <Card title={t('balance.title')} large>
         <p className={local.headline} aria-live="polite">
           {s.kind === 'even' && t('balance.even')}
           {s.kind === 'iOwe' && t('balance.iOwe', { amount: formatBRL(s.cents, lang), name: nameOf(ctx, s.to) })}
@@ -67,9 +67,27 @@ export function BalanceCard({ ctx }: { ctx: Ctx }) {
         </p>
         <p className={styles.hint}>{t('balance.through', { date: formatDay(b.through, lang, { day: 'numeric', month: 'long' }) })}</p>
 
+        {paidTotal > 0 && (
+          <div className={local.paid}>
+          <div className={local.bar} role="img" aria-label={ctx.people.map((p) => `${p.name}: ${formatBRL(b.paid_cents[p.id] ?? 0, lang)}`).join(', ')}>
+            {ctx.people.map((p) => (
+              <span key={p.id} className={local.seg} data-person={p.id === ctx.me.id ? 'a' : 'b'} style={{ flexGrow: b.paid_cents[p.id] ?? 0 }} />
+            ))}
+          </div>
+          <ul className={local.legend}>
+            {ctx.people.map((p) => (
+              <li key={p.id}>
+                <span className={local.dot} data-person={p.id === ctx.me.id ? 'a' : 'b'} aria-hidden="true" />
+                {p.id === ctx.me.id ? t('form.me') : p.name} <strong>{formatBRL(b.paid_cents[p.id] ?? 0, lang)}</strong>
+              </li>
+            ))}
+          </ul>
+          </div>
+        )}
+
         {s.kind !== 'even' && (
           <div>
-            <Button variant="primary" onClick={() => setSettling(true)}>
+            <Button variant="inverse" onClick={() => setSettling(true)}>
               {t('balance.settle')}
             </Button>
           </div>
@@ -80,24 +98,6 @@ export function BalanceCard({ ctx }: { ctx: Ctx }) {
           <TextField label={t('balance.throughLabel')} type="date" value={through} max={today} onChange={(e) => e.target.value && setThrough(e.target.value)} />
         </details>
       </Card>
-
-      {paidTotal > 0 && (
-        <Card title={t('balance.paidTitle')}>
-          <div className={local.bar} role="img" aria-label={ctx.people.map((p) => `${p.name}: ${formatBRL(b.paid_cents[p.id] ?? 0, lang)}`).join(', ')}>
-            {ctx.people.map((p, i) => (
-              <span key={p.id} className={local.seg} data-person={i === 0 ? 'a' : 'b'} style={{ flexGrow: b.paid_cents[p.id] ?? 0 }} />
-            ))}
-          </div>
-          <ul className={local.legend}>
-            {ctx.people.map((p, i) => (
-              <li key={p.id}>
-                <span className={local.dot} data-person={i === 0 ? 'a' : 'b'} aria-hidden="true" />
-                {p.id === ctx.me.id ? t('form.me') : p.name} <strong>{formatBRL(b.paid_cents[p.id] ?? 0, lang)}</strong>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
 
       {b.expenses.length > 0 && (
         <Card title={t('balance.expenses')}>

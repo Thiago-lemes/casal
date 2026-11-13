@@ -21,3 +21,12 @@
   color: var(--color-text-soft);
   font-size: var(--text-sm);
 }
+
+/* dentro de tile o chip inativo usa surface-2 (senão some no fundo do tile) */
+.chips button {
+  background: var(--color-surface-2);
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--color-inverse);
+}

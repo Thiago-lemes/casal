@@ -208,6 +208,7 @@
   .items {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: var(--space-1);
     height: auto;
     padding: 0;
@@ -216,6 +217,7 @@
   .items li,
   .items li.desktopOnly {
     display: block;
+    place-items: stretch;
   }
 
   .addCell {
@@ -239,6 +241,7 @@
   .link {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: var(--space-3);
     width: auto;
     height: var(--tap);

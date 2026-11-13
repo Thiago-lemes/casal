@@ -60,3 +60,7 @@ li:first-child > .item {
   border-radius: var(--radius-pill);
   background: var(--color-accent);
 }
+
+.body button {
+  background: var(--color-surface-2);
+}

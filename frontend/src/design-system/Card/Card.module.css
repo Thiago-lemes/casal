@@ -1,4 +1,5 @@
 .card {
+  --chip-bg: var(--color-surface-2); /* o chip inativo dentro de um tile */
   display: grid;
   align-content: start;
   gap: var(--space-4);

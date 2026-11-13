@@ -57,12 +57,19 @@
     "all": "Ver todas",
     "empty": "Nenhuma tarefa para hoje.",
     "complete": "Concluir tarefa: {{title}}",
-    "late": "Atrasada"
+    "late": "Atrasada",
+    "openToday": "abertas hoje"
   },
   "seeAll": "Ver todos",
   "next": {
     "label": "Próximo",
     "done": "Feito",
     "snooze": "Adiar 1 h"
-  }
+  },
+  "shopping": {
+    "title": "Compras",
+    "inList_one": "item na lista",
+    "inList_other": "itens na lista"
+  },
+  "withPartner": "com {{name}}"
 }

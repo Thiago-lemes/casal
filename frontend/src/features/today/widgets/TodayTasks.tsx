@@ -1,7 +1,6 @@
-import { Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Card } from '@/design-system'
+import { Card, Check } from '@/design-system'
 import { formatTime } from '@/shared/lib/time'
 import styles from './TodayTasks.module.css'
 
@@ -27,9 +26,7 @@ export function TodayTasks({
         <ul>
           {items.map((it) => (
             <li key={it.id} className={styles.row}>
-              <button type="button" className={styles.check} onClick={() => onComplete(it.id)} aria-label={t('tasks.complete', { title: it.title })}>
-                <Check size={18} aria-hidden="true" />
-              </button>
+              <Check checked={false} onCheckedChange={() => onComplete(it.id)} label={t('tasks.complete', { title: it.title })} />
               <span className={styles.title}>{it.title}</span>
               {it.due_at && (
                 <span className={styles.due} data-late={it.late || undefined}>

@@ -1,28 +1,29 @@
+/* uma linha do tile: hora, texto e ações; as linhas do mesmo tile se separam por um fio */
 .item {
   display: grid;
   grid-template-rows: 1fr;
-  margin-bottom: var(--space-3);
+  border-top: 1px solid var(--color-line);
 }
 
-/* uma linha de tile: hora em destaque, texto e ações */
+.item:first-child {
+  border-top: 0;
+}
+
 .label {
   position: relative;
   display: grid;
-  grid-template-columns: 5.25rem minmax(0, 1fr);
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-3);
-  min-height: 0;
+  min-height: 3.25rem;
+  padding: var(--space-2) 0;
   overflow: hidden;
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border-radius: var(--radius-l);
 }
 
 .time {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-2xl);
   line-height: 1;
-  padding-top: 0.15rem;
   white-space: nowrap;
 }
 
@@ -30,7 +31,7 @@
   display: block;
   margin-top: 2px;
   font-family: var(--font-text);
-  font-size: var(--text-xs);
+  font-size: var(--text-2xs);
   font-weight: 600;
   color: var(--color-text-soft);
 }
@@ -41,20 +42,18 @@
 
 .body {
   display: grid;
-  gap: var(--space-1);
+  justify-items: start;
   min-width: 0;
 }
 
 .text {
-  font-size: var(--text-lg);
   font-weight: 600;
-  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .meta {
   color: var(--color-text-soft);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }
 
 .late {
@@ -68,14 +67,34 @@
   font-weight: 500;
 }
 
+.cancel {
+  height: 2rem;
+  padding-inline: 0;
+  color: var(--color-accent-text);
+}
+
 .actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.snooze {
+  background: var(--color-surface-2);
+}
+
+.snoozeRow {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-2);
 }
 
-/* carimbo de baixa: ocupa a etiqueta com a hora da resolução */
+.snoozeRow > button {
+  background: var(--color-surface-2);
+}
+
+/* carimbo de baixa: ocupa a linha com a hora da resolução */
 .stamp {
   position: absolute;
   inset: 0;
@@ -83,9 +102,10 @@
   place-items: center;
   background: var(--color-accent);
   color: var(--color-on-accent);
+  border-radius: var(--radius-m);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   animation: stamp var(--dur-base) var(--ease-out) both;
 }
 
@@ -96,25 +116,14 @@
   }
 }
 
-/* fecha a etiqueta e puxa a lista para cima */
+/* fecha a linha e puxa a lista para cima */
 .item[data-phase='leaving'] {
   animation: leave var(--dur-base) var(--ease-out) both;
-}
-
-.item[data-phase='leaving'] .label {
-  overflow: hidden;
 }
 
 @keyframes leave {
   to {
     grid-template-rows: 0fr;
-    margin-bottom: 0;
     opacity: 0;
-  }
-}
-
-@media (min-width: 48rem) {
-  .label {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
   }
 }

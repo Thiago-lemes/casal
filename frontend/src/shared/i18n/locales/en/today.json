@@ -57,12 +57,19 @@
     "all": "See all",
     "empty": "No tasks for today.",
     "complete": "Finish task: {{title}}",
-    "late": "Overdue"
+    "late": "Overdue",
+    "openToday": "open today"
   },
   "seeAll": "See all",
   "next": {
     "label": "Next up",
     "done": "Done",
     "snooze": "Snooze 1 h"
-  }
+  },
+  "shopping": {
+    "title": "Shopping",
+    "inList_one": "item on the list",
+    "inList_other": "items on the list"
+  },
+  "withPartner": "with {{name}}"
 }

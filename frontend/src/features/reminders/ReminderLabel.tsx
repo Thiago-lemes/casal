@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/design-system'
+import { Button, Check, Chip, Tag } from '@/design-system'
 import { errorMessage } from '@/shared/api/errorMessage'
 import { formatTime, formatTimeParts, isPast, minutesUntilTomorrowMorning } from '@/shared/lib/time'
 import type { Reminder } from './api'
@@ -89,39 +89,33 @@ export function ReminderLabel({ reminder, me, partnerName, actions }: Props) {
               {error}
             </p>
           )}
-          {phase === 'idle' && (
-            <div className={styles.actions}>
-              {mine && (
-                <>
-                  <Button variant="primary" loading={actions.resolve.isPending} onClick={resolve}>
-                    {t('resolve')}
-                  </Button>
-                  <Button variant="secondary" onClick={() => setSnoozing((v) => !v)} aria-expanded={snoozing}>
-                    {t('snooze')}
-                  </Button>
-                </>
-              )}
-              {reminder.created_by === me.id && (
-                <Button variant="quiet" onClick={cancel}>
-                  {t('cancelReminder')}
-                </Button>
-              )}
-            </div>
-          )}
-          {snoozing && phase === 'idle' && (
-            <div className={styles.actions}>
-              <Button variant="quiet" onClick={() => snooze(10)}>
-                {t('snooze10')}
-              </Button>
-              <Button variant="quiet" onClick={() => snooze(60)}>
-                {t('snooze60')}
-              </Button>
-              <Button variant="quiet" onClick={() => snooze(minutesUntilTomorrowMorning())}>
-                {t('snoozeTomorrow')}
-              </Button>
-            </div>
+          {reminder.created_by === me.id && phase === 'idle' && (
+            <Button variant="quiet" size="compact" className={styles.cancel} onClick={cancel}>
+              {t('cancelReminder')}
+            </Button>
           )}
         </div>
+        {phase === 'idle' && (
+          <div className={styles.actions}>
+            {mine ? (
+              <>
+                <Chip className={styles.snooze} onClick={() => setSnoozing((v) => !v)} aria-expanded={snoozing}>
+                  {t('snooze')}
+                </Chip>
+                <Check checked={false} disabled={actions.resolve.isPending} label={t('resolve')} onCheckedChange={resolve} />
+              </>
+            ) : (
+              partnerName && <Tag variant="partner">{t('withPartner', { name: partnerName })}</Tag>
+            )}
+          </div>
+        )}
+        {snoozing && phase === 'idle' && (
+          <div className={styles.snoozeRow}>
+            <Chip onClick={() => snooze(10)}>{t('snooze10')}</Chip>
+            <Chip onClick={() => snooze(60)}>{t('snooze60')}</Chip>
+            <Chip onClick={() => snooze(minutesUntilTomorrowMorning())}>{t('snoozeTomorrow')}</Chip>
+          </div>
+        )}
         {phase !== 'idle' && stampTime && (
           <p className={styles.stamp} role="status">
             {t('resolved', { time: stampTime })}

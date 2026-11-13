@@ -9,26 +9,6 @@
   border-top: 1px solid var(--color-line);
 }
 
-.check {
-  display: grid;
-  place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  border: 2px solid var(--color-text-soft);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: transparent;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-
-.check:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
 
 .title {
   font-weight: 600;
@@ -42,7 +22,7 @@
 }
 
 .due[data-late] {
-  color: var(--color-accent-text);
+  color: var(--color-danger);
   font-weight: 600;
 }
 

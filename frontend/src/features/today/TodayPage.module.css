@@ -6,7 +6,18 @@
   padding-top: var(--space-3);
 }
 
-/* a data e o anel do dia: sem campo de cor, só tipografia */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.row > * {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+/* a data e o anel do dia: no celular só tipografia; no desktop um tile */
 .day {
   display: flex;
   align-items: center;
@@ -18,15 +29,8 @@
   min-width: 0;
 }
 
-.date {
-  display: grid;
+.cap {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 0.95;
-}
-
-.weekday,
-.month {
   font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -35,13 +39,16 @@
 }
 
 .dayNumber {
+  font-family: var(--font-display);
   font-size: var(--text-day);
+  font-weight: 700;
+  line-height: 0.95;
   letter-spacing: -0.04em;
 }
 
 .greeting {
   margin-top: var(--space-2);
-  font-weight: 600;
+  color: var(--color-text-soft);
 }
 
 .clear {
@@ -53,18 +60,25 @@
 }
 
 .next {
+  flex-grow: 2;
+  flex-basis: 26rem;
+  align-content: space-between;
   gap: var(--space-3);
 }
 
-.nextTime {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-lg);
+.next h2 {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .nextTime {
   position: relative;
   padding: 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
 }
 
 .nextTime[data-soon]::after {
@@ -95,14 +109,63 @@
   overflow-wrap: anywhere;
 }
 
+.nextMeta {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
 .nextActions {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.nextActions > * {
+  flex: 1 1 auto;
 }
 
 .newRow {
   display: flex;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.count,
+.shoppingTile {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--space-4);
+  background: var(--color-card);
+  border-radius: var(--radius-l);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.countLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.countValue {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.countHint {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+}
+
+.shoppingTile {
+  display: none;
 }
 
 .list {
@@ -128,51 +191,53 @@
   gap: var(--space-3);
 }
 
-.tasks,
-.calendar,
-.week {
+.calendar {
   min-width: 0;
 }
 
-.tasks {
-  display: grid;
-  gap: var(--space-4);
-}
 
 @media (min-width: 48rem) {
   .page {
+    padding: var(--space-3) var(--space-6) var(--space-6) var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .row {
+    gap: var(--space-4);
+  }
+
+  .row > * {
+    border-radius: var(--radius-xl);
+  }
+
+  .day {
     padding: var(--space-5);
-    gap: var(--space-5);
-  }
-}
-
-/* telas largas: bento de 12 colunas */
-@media (min-width: 64rem) {
-  .page {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
+    background: var(--color-card);
   }
 
-  .day,
-  .next,
-  .newRow {
-    grid-column: 1 / span 7;
+  .dayNumber {
+    font-size: 6.5rem;
   }
 
   .nextTitle {
     font-size: 2.25rem;
   }
 
-  .list {
-    grid-column: 1 / span 7;
+  .nextMeta {
+    font-size: var(--text-md);
   }
 
-  .tasks {
-    grid-column: 1 / span 7;
+  .counts {
+    display: none;
   }
 
-  .calendar,
-  .week {
-    grid-column: 8 / span 5;
+  .shoppingTile {
+    display: grid;
+    padding: var(--space-5);
+  }
+
+  .wide {
+    flex-grow: 2;
+    flex-basis: 26rem;
   }
 }

@@ -12,6 +12,7 @@
 
 /* celular: folha na base, com alça */
 .sheet {
+  --chip-bg: var(--color-surface-2);
   position: fixed;
   z-index: 21;
   inset: auto 0 0 0;

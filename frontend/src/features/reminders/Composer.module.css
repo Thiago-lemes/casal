@@ -18,3 +18,7 @@
   color: var(--color-text-soft);
   font-size: var(--text-sm);
 }
+
+.footer button[type="submit"] {
+  flex: 1;
+}

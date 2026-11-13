@@ -5,9 +5,10 @@ import { errorMessage } from '@/shared/api/errorMessage'
 import { formatTime } from '@/shared/lib/time'
 import { isPending } from './api'
 import type { Reminder } from './api'
-import { Composer } from './Composer'
+import { Composer, ComposerForm } from './Composer'
 import { useReminderActions, useReminders } from './hooks'
 import { ReminderLabel } from './ReminderLabel'
+import { ReminderList } from './ReminderList'
 import styles from './RemindersPage.module.css'
 
 type Tab = 'pending' | 'resolved'
@@ -41,6 +42,27 @@ export function RemindersPage({ me, partner }: Props) {
   )
   const shown = tab === 'pending' ? pending : resolved
 
+  // Atrasado, Hoje, Amanhã e Depois, pelo dia no fuso da pessoa
+  const dayKey = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: me.timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
+  const sections = useMemo(() => {
+    const now = new Date()
+    const today = dayKey(now)
+    const tomorrow = dayKey(new Date(now.getTime() + 24 * 3600_000))
+    const groups: { key: 'late' | 'today' | 'tomorrow' | 'later'; items: Reminder[] }[] = [
+      { key: 'late', items: [] },
+      { key: 'today', items: [] },
+      { key: 'tomorrow', items: [] },
+      { key: 'later', items: [] },
+    ]
+    for (const r of pending) {
+      const k = dayKey(new Date(r.remind_at))
+      const i = new Date(r.remind_at) < now ? 0 : k === today ? 1 : k === tomorrow ? 2 : 3
+      groups[i].items.push(r)
+    }
+    return groups.filter((g) => g.items.length > 0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending, me.timezone])
+
   const day = (iso: string) =>
     new Intl.DateTimeFormat(i18n.language, { weekday: 'short', day: 'numeric', month: 'short', timeZone: me.timezone }).format(new Date(iso))
 
@@ -51,11 +73,13 @@ export function RemindersPage({ me, partner }: Props) {
           <h1 className={styles.title}>{t('title')}</h1>
           {reminders.isSuccess && <p className={styles.count}>{t('pendingCount', { count: pending.length })}</p>}
         </div>
-        <Button variant="primary" onClick={() => setComposing(true)}>
+        <Button variant="primary" className={styles.newBtn} onClick={() => setComposing(true)}>
           {t('new')}
         </Button>
       </header>
 
+      <div className={styles.split}>
+      <div className={styles.main}>
       <Tabs label={t('tabs.label')} value={tab} onChange={setTab} tabs={TABS.map((v) => ({ value: v, label: t(`tabs.${v}`) }))}>
         <div aria-live="polite">
           {reminders.isPending && (
@@ -87,13 +111,19 @@ export function RemindersPage({ me, partner }: Props) {
             />
           )}
 
-          {tab === 'pending' && pending.length > 0 && (
-            <ul>
-              {pending.map((r) => (
-                <ReminderLabel key={r.id} reminder={r} me={me} partnerName={partner?.name} actions={actions} />
-              ))}
-            </ul>
-          )}
+          {tab === 'pending' &&
+            sections.map((g) => (
+              <section key={g.key} className={styles.section}>
+                <h2 className={styles.cap} data-late={g.key === 'late' || undefined}>
+                  {t(`sections.${g.key}`)}
+                </h2>
+                <ReminderList>
+                  {g.items.map((r) => (
+                    <ReminderLabel key={r.id} reminder={r} me={me} partnerName={partner?.name} actions={actions} />
+                  ))}
+                </ReminderList>
+              </section>
+            ))}
 
           {tab === 'resolved' && resolved.length > 0 && (
             <ul className={styles.resolved}>
@@ -115,6 +145,14 @@ export function RemindersPage({ me, partner }: Props) {
           )}
         </div>
       </Tabs>
+      </div>
+
+      {/* desktop: o formulário fica fixo ao lado da lista; no celular ele abre em folha */}
+      <section className={styles.docked} aria-label={t('dockedTitle')}>
+        <h2 className={styles.dockedTitle}>{t('dockedTitle')}</h2>
+        <ComposerForm me={me} partner={partner} actions={actions} docked />
+      </section>
+      </div>
 
       <Composer open={composing} onOpenChange={setComposing} me={me} partner={partner} actions={actions} />
     </div>

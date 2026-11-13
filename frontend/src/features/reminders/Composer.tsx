@@ -17,7 +17,15 @@ type Props = {
   actions: ReturnType<typeof useReminderActions>
 }
 
-export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
+type FormProps = Omit<Props, 'open' | 'onOpenChange'> & {
+  /** chamado depois de criar */
+  onDone?: () => void
+  /** fixo na coluna do desktop: sem "Cancelar" */
+  docked?: boolean
+}
+
+/** O formulário do lembrete: dentro da folha (celular) ou fixo na tela Lembretes (desktop). */
+export function ComposerForm({ me, partner, actions, onDone, docked }: FormProps) {
   const { t } = useTranslation('today')
   const { t: tc } = useTranslation('common')
   const [body, setBody] = useState('')
@@ -34,7 +42,7 @@ export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
           setBody('')
           setWhen('inOneHour')
           setRecipient(me.id)
-          onOpenChange(false)
+          onDone?.()
         },
       },
     )
@@ -43,7 +51,6 @@ export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
   const choices: Choice[] = ['inOneHour', 'tonight', 'tomorrowMorning']
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={t('composer.title')}>
       <form className={styles.form} onSubmit={submit}>
         <TextField
           label={t('composer.body')}
@@ -52,7 +59,7 @@ export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
           onChange={(e) => setBody(e.target.value)}
           required
           maxLength={500}
-          autoFocus
+          autoFocus={!docked}
         />
 
         {partner && (
@@ -83,14 +90,24 @@ export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
         )}
 
         <div className={styles.footer}>
-          <DialogClose asChild>
-            <Button variant="quiet">{tc('actions.cancel')}</Button>
-          </DialogClose>
+          {!docked && (
+            <DialogClose asChild>
+              <Button variant="quiet">{tc('actions.cancel')}</Button>
+            </DialogClose>
+          )}
           <Button type="submit" variant="primary" size="large" loading={actions.create.isPending}>
             {t('composer.create')}
           </Button>
         </div>
       </form>
+  )
+}
+
+export function Composer({ open, onOpenChange, me, partner, actions }: Props) {
+  const { t } = useTranslation('today')
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange} title={t('composer.title')}>
+      <ComposerForm me={me} partner={partner} actions={actions} onDone={() => onOpenChange(false)} />
     </Dialog>
   )
 }

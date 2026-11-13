@@ -1,0 +1,13 @@
+.list {
+  --chip-bg: var(--color-surface-2);
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-card);
+  border-radius: var(--radius-l);
+}
+
+@media (min-width: 48rem) {
+  .list {
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-xl);
+  }
+}

@@ -52,7 +52,11 @@
     "readyToComplete": "Pronta para concluir",
     "sharedBy": "Compartilhada por {{name}}",
     "partner": "alguém",
-    "viewOnly": "{{name}} compartilhou esta meta com você. Você vê o título, o prazo e o progresso."
+    "viewOnly": "{{name}} compartilhou esta meta com você. Você vê o título, o prazo e o progresso.",
+    "tag": {
+      "household": "do casal",
+      "private": "só você"
+    }
   },
   "progress": {
     "cents": "{{done}} de {{total}}",

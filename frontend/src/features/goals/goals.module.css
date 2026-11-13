@@ -233,15 +233,34 @@
   gap: var(--space-1);
 }
 
-.progressHead {
+/* número grande, faixa e a frase por baixo */
+.progress {
   display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.progressHead {
+  display: contents;
   font-variant-numeric: tabular-nums;
 }
 
+.progressHead > :nth-child(2) {
+  order: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.track {
+  order: 1;
+}
+
 .progressText {
-  font-weight: 600;
+  order: 2;
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
 }
 
 .track {
@@ -488,4 +507,43 @@
   padding: var(--space-3);
   border: 2px dashed var(--color-line);
   border-radius: var(--radius-m);
+}
+
+.fill[data-duo] {
+  background: linear-gradient(90deg, var(--color-signal) 0 50%, var(--color-accent) 50% 100%);
+}
+
+.cap {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+}
+
+.goalHeadText {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .goalCard {
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+  }
+
+  .goalTitle {
+    font-size: var(--text-xl);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .page {
+    padding: var(--space-3) var(--space-6) var(--space-6) var(--space-4);
+  }
 }

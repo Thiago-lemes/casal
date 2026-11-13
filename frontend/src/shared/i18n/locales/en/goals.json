@@ -52,7 +52,11 @@
     "readyToComplete": "Ready to complete",
     "sharedBy": "Shared by {{name}}",
     "partner": "your partner",
-    "viewOnly": "{{name}} shared this goal with you. You can see the title, the due date and the progress."
+    "viewOnly": "{{name}} shared this goal with you. You can see the title, the due date and the progress.",
+    "tag": {
+      "household": "shared",
+      "private": "only you"
+    }
   },
   "progress": {
     "cents": "{{done}} of {{total}}",

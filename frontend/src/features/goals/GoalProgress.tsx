@@ -15,7 +15,7 @@ export function progressText(t: TFunction, p: Progress, lang: string): string {
 /** `percent` passa de 100 em hábito e meta do casal: a barra limita, o dado fica. */
 export const barPercent = (p: Progress) => Math.max(0, Math.min(100, p.percent))
 
-export function GoalProgress({ progress, label }: { progress: Progress; label: string }) {
+export function GoalProgress({ progress, label, duo }: { progress: Progress; label: string; /** meta do casal: faixa meio azul, meio laranja */ duo?: boolean }) {
   const { t, i18n } = useTranslation('goals')
   const text = progressText(t, progress, i18n.language)
   const percent = barPercent(progress)
@@ -34,7 +34,7 @@ export function GoalProgress({ progress, label }: { progress: Progress; label: s
         aria-valuenow={progress.unavailable ? undefined : percent}
         aria-valuetext={text}
       >
-        <div className={styles.fill} style={{ width: `${progress.unavailable ? 0 : percent}%` }} />
+        <div className={styles.fill} data-duo={duo || undefined} style={{ width: `${progress.unavailable ? 0 : percent}%` }} />
       </div>
     </div>
   )

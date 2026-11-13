@@ -36,7 +36,7 @@ function setup(t: Task) {
   return handlers
 }
 
-const has = (name: RegExp | string) => screen.queryByRole('button', { name }) !== null
+const has = (name: RegExp | string) => (screen.queryByRole('button', { name }) ?? screen.queryByRole('checkbox', { name })) !== null
 
 describe('TaskRow', () => {
   it('tarefa que criei para mim: conclui e gerencia, mas não recusa', () => {
@@ -58,7 +58,7 @@ describe('TaskRow', () => {
 
   it('tarefa da outra pessoa para ela: o botão de concluir existe mas está desabilitado', () => {
     setup(task({ created_by: 'other', assignee_id: 'other' }))
-    expect(screen.getByRole('button', { name: /Concluir tarefa/ })).toBeDisabled()
+    expect(screen.getByRole('checkbox', { name: /Concluir tarefa/ })).toBeDisabled()
     expect(screen.queryByText('Recusar')).not.toBeInTheDocument()
   })
 
@@ -74,7 +74,7 @@ describe('TaskRow', () => {
     expect(has('Assumir')).toBe(true)
     expect(has('Passar para outra pessoa')).toBe(true)
     expect(has('Cancelar tarefa')).toBe(true)
-    expect(screen.getByRole('button', { name: /Concluir tarefa/ })).toBeDisabled()
+    expect(screen.getByRole('checkbox', { name: /Concluir tarefa/ })).toBeDisabled()
   })
 
   it('recusada, vista por quem recusou (não é o criador): só leitura', () => {
@@ -90,7 +90,7 @@ describe('TaskRow', () => {
 
   it('dispara a ação certa ao tocar', async () => {
     const h = setup(task({ created_by: 'other', created_by_name: 'Bia' }))
-    await userEvent.click(screen.getByRole('button', { name: /Concluir tarefa/ }))
+    await userEvent.click(screen.getByRole('checkbox', { name: /Concluir tarefa/ }))
     await userEvent.click(screen.getByText('Recusar'))
     expect(h.onComplete).toHaveBeenCalledOnce()
     expect(h.onDecline).toHaveBeenCalledOnce()

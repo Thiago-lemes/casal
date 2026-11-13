@@ -27,5 +27,11 @@
     "downloadGoals": "Download a copy of your goals",
     "final": "This cannot be undone.",
     "confirm": "Yes, leave the couple"
+  },
+  "prefs": {
+    "title": "Appearance",
+    "theme": "Theme",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHint": "Nothing slides, grows or pulses; screens change at once."
   }
 }

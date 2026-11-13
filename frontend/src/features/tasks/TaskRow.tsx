@@ -1,6 +1,5 @@
-import { Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Avatar, Button } from '@/design-system'
+import { Avatar, Button, Check } from '@/design-system'
 import type { Task } from './api'
 import { taskActions } from './permissions'
 import type { Me, Person } from './types'
@@ -40,21 +39,12 @@ export function TaskRow({ task, me, people, onComplete, onDecline, onAssume, onR
 
   return (
     <li className={styles.row} data-status={task.status}>
-      {task.status === 'done' ? (
-        <span className={styles.done} role="img" aria-label={t('row.completed')}>
-          <Check size={20} aria-hidden="true" />
-        </span>
-      ) : (
-        <button
-          type="button"
-          className={styles.check}
-          disabled={!actions.complete}
-          onClick={onComplete}
-          aria-label={t('row.complete', { title: task.title })}
-        >
-          <Check size={20} aria-hidden="true" />
-        </button>
-      )}
+      <Check
+        checked={task.status === 'done'}
+        label={task.status === 'done' ? t('row.completed') : t('row.complete', { title: task.title })}
+        disabled={task.status === 'done' || !actions.complete}
+        onCheckedChange={onComplete}
+      />
 
       <div className={styles.main}>
         <p className={styles.title}>{task.title}</p>
@@ -62,7 +52,7 @@ export function TaskRow({ task, me, people, onComplete, onDecline, onAssume, onR
         <p className={styles.meta}>
           {task.assignee_id ? (
             <span className={styles.who}>
-              <Avatar name={assigneeName || '?'} className={styles.avatar} />
+              <Avatar name={assigneeName || '?'} tone={task.assignee_id === me.id ? 'me' : 'partner'} className={styles.avatar} />
               {assigneeName}
             </span>
           ) : (

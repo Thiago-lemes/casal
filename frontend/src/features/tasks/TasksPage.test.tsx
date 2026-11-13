@@ -82,7 +82,7 @@ describe('TasksPage', () => {
     fakeServer([task({})])
     renderPage()
     const row = (await screen.findByText('Lavar o banheiro')).closest('li')!
-    await userEvent.click(within(row).getByRole('button', { name: /Concluir tarefa/ }))
+    await userEvent.click(within(row).getByRole('checkbox', { name: /Concluir tarefa/ }))
     await waitFor(() => expect(screen.queryByText('Lavar o banheiro')).not.toBeInTheDocument())
     expect(await screen.findByText('Nada para fazer')).toBeInTheDocument()
   })

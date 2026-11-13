@@ -87,13 +87,13 @@ describe('ShoppingPage', () => {
   it('marcar como comprado leva o item para "comprados" e dá para desfazer', async () => {
     const { calls } = server([item('Leite')])
     renderPage()
-    await userEvent.click(await screen.findByRole('button', { name: 'Marcar como comprado: Leite' }))
+    await userEvent.click(await screen.findByRole('checkbox', { name: 'Marcar como comprado: Leite' }))
 
     const bought = (await screen.findByText('Comprados nas últimas 24 horas')).closest('section')!
     expect(within(bought).getByText('Leite')).toBeInTheDocument()
     expect(calls.some((c) => c.method === 'POST' && c.url === '/v1/shopping/items/Leite/bought')).toBe(true)
 
-    await userEvent.click(within(bought).getByRole('button', { name: 'Desfazer a compra: Leite' }))
+    await userEvent.click(within(bought).getByRole('checkbox', { name: 'Desfazer a compra: Leite' }))
     await waitFor(() => expect(screen.queryByText('Comprados nas últimas 24 horas')).not.toBeInTheDocument())
   })
 
@@ -150,7 +150,7 @@ describe('ShoppingPage', () => {
     await userEvent.click(screen.getAllByRole('button', { name: 'Modo mercado' })[0])
     expect(screen.queryByLabelText('O que falta?')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Editar Leite' })).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Marcar como comprado: Leite' })).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: 'Marcar como comprado: Leite' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Repor recorrentes' })).not.toBeInTheDocument()
   })
 })

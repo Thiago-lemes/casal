@@ -139,3 +139,8 @@
   border: 2px dashed var(--color-line);
   border-radius: var(--radius-m);
 }
+
+.pair {
+  --avatar-size: 3.25rem;
+  --avatar-ring: var(--color-bg);
+}

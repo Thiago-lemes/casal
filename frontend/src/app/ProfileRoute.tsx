@@ -4,6 +4,7 @@ import { useHousehold, useLeaveHousehold } from '@/features/household/hooks'
 import { exportUrl } from '@/features/finance/api'
 import { goalsExportUrl } from '@/features/goals/api'
 import { writeSaved } from '@/features/onboarding/progress'
+import { Preferences } from '@/features/profile/Preferences'
 import { ProfilePage } from '@/features/profile/ProfilePage'
 import { useModuleEnabled } from '@/shared/modules/hooks'
 
@@ -21,5 +22,5 @@ export function ProfileRoute() {
     if (meId) writeSaved(meId, { cityChecked: true })
   }, [meId])
   if (!me) return null
-  return <ProfilePage me={me} update={update} leave={household ? leave : undefined} exportHref={finance.on ? exportUrl('csv') : undefined} goalsExportHref={goals.on ? goalsExportUrl('csv') : undefined} />
+  return <ProfilePage preferences={<Preferences />} me={me} update={update} leave={household ? leave : undefined} exportHref={finance.on ? exportUrl('csv') : undefined} goalsExportHref={goals.on ? goalsExportUrl('csv') : undefined} />
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Avatar, Button, ButtonLink, Card, Dialog, DialogClose, TextField } from '@/design-system'
@@ -19,9 +20,11 @@ type Props = {
   exportHref?: string
   /** com Metas ligado: a cópia das metas que a pessoa pode ver (as pessoais dela e as do casal) */
   goalsExportHref?: string
+  /** preferências do aparelho (tema, movimento), montadas por quem compõe a rota */
+  preferences?: ReactNode
 }
 
-export function ProfilePage({ me, update, leave, exportHref, goalsExportHref }: Props) {
+export function ProfilePage({ me, update, leave, exportHref, goalsExportHref, preferences }: Props) {
   const { t } = useTranslation('profile')
   const { t: tc } = useTranslation('common')
   const [name, setName] = useState(me.name)
@@ -70,6 +73,8 @@ export function ProfilePage({ me, update, leave, exportHref, goalsExportHref }: 
           </div>
         </form>
       </Card>
+
+      {preferences}
 
       {update.error != null && (
         <p className={styles.error} role="alert">

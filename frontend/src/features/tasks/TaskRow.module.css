@@ -9,42 +9,6 @@
   border-top: 1px solid var(--color-line);
 }
 
-/* concluir: círculo vazio que se enche de laranja ao passar o mouse ou focar */
-.check,
-.done {
-  display: grid;
-  place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  border-radius: var(--radius-pill);
-}
-
-.check {
-  border: 2px solid var(--color-text-soft);
-  background: transparent;
-  color: transparent;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-
-.check:hover:not(:disabled) {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.check:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.done {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
 .main {
   display: grid;
   gap: var(--space-2);
@@ -92,7 +56,7 @@
 }
 
 .meta [data-late] {
-  color: var(--color-accent-text);
+  color: var(--color-danger);
   font-weight: 600;
 }
 

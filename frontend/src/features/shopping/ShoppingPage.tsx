@@ -1,7 +1,7 @@
-import { Check, Maximize2, Minimize2, Repeat, RotateCcw } from 'lucide-react'
+import { Maximize2, Minimize2, Repeat, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, Card, EmptyState, Skeleton } from '@/design-system'
+import { Button, Card, Check, EmptyState, Skeleton } from '@/design-system'
 import { errorMessage } from '@/shared/api/errorMessage'
 import type { Item, ItemInput } from './api'
 import { useShopping, useShoppingActions } from './hooks'
@@ -54,15 +54,12 @@ export function ShoppingPage({ onRegisterExpense }: Props = {}) {
 
   const row = (item: Item, isBought: boolean) => (
     <li key={item.id} className={styles.row} data-bought={isBought || undefined}>
-      <button
-        type="button"
+      <Check
         className={styles.check}
-        data-checked={isBought || undefined}
-        aria-label={isBought ? t('row.undo', { name: item.name }) : t('row.buy', { name: item.name })}
-        onClick={() => mark(item, !isBought)}
-      >
-        {isBought ? <Check size={22} aria-hidden="true" /> : null}
-      </button>
+        checked={isBought}
+        label={isBought ? t('row.undo', { name: item.name }) : t('row.buy', { name: item.name })}
+        onCheckedChange={() => mark(item, !isBought)}
+      />
 
       {market ? (
         <span className={styles.name}>{item.name}</span>

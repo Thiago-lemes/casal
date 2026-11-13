@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Avatar, Button, Card } from '@/design-system'
+import { Avatar, AvatarPair, Button, Card } from '@/design-system'
 import { useMe } from '@/features/auth/hooks'
 import { errorMessage } from '@/shared/api/errorMessage'
 import { GoalsHomeCard } from '@/features/goals/HomeCard'
@@ -49,6 +49,7 @@ export function HomePage() {
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
+        <AvatarPair me={me.name} partner={partner?.name} className={styles.pair} />
         <h1 className={styles.title}>{household.members.map((m) => m.name).join(' & ')}</h1>
         <p className={styles.status}>{partner ? t('status.complete') : t('status.waiting')}</p>
       </header>
@@ -91,7 +92,7 @@ export function HomePage() {
             const mine = m.id === me.id
             return (
               <li key={m.id} className={styles.member} data-mine={mine || undefined}>
-                <Avatar name={m.name} className={styles.avatar} />
+                <Avatar name={m.name} tone={mine ? 'me' : 'partner'} className={styles.avatar} />
                 <div>
                   <p className={styles.memberName}>{mine ? t('members.you', { name: m.name }) : m.name}</p>
                   <p className={styles.memberSince}>

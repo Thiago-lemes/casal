@@ -27,5 +27,11 @@
     "downloadGoals": "Baixar cópia das metas",
     "final": "Isso não tem como desfazer.",
     "confirm": "Sim, sair do casal"
+  },
+  "prefs": {
+    "title": "Aparência",
+    "theme": "Tema",
+    "reduceMotion": "Menos movimento",
+    "reduceMotionHint": "Nada desliza, cresce ou pulsa; as telas mudam de uma vez."
   }
 }

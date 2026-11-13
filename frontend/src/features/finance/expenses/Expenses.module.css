@@ -11,7 +11,11 @@
   align-items: center;
   gap: var(--space-2);
   font-weight: 600;
-  text-transform: capitalize;
+}
+
+/* "novembro de 2026" com só a inicial maiúscula */
+.month > span::first-letter {
+  text-transform: uppercase;
 }
 
 .nav {

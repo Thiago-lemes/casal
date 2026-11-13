@@ -120,6 +120,6 @@
 }
 
 .vis {
-  align-self: flex-start;
+  justify-self: start;
   gap: var(--space-2);
 }

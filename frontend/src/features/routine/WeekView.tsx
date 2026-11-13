@@ -5,6 +5,8 @@ import { minutesInDay } from './layout'
 import type { Occurrence } from './api'
 import type { Me } from './types'
 import { toneOf } from './types'
+import { useMediaQuery } from '@/shared/lib/useMediaQuery'
+import { WeekGrid } from './WeekGrid'
 import styles from './WeekView.module.css'
 
 type Props = {
@@ -20,6 +22,9 @@ type Props = {
 /** A semana de segunda a domingo; no celular vira uma lista de dias, no desktop uma grade de sete colunas. */
 export function WeekView({ day, today, occurrences, me, onSelect, onOpenDay }: Props) {
   const { t, i18n } = useTranslation('routine')
+  const desktop = useMediaQuery('(min-width: 64rem)')
+
+  if (desktop) return <WeekGrid day={day} today={today} occurrences={occurrences} me={me} onSelect={onSelect} onOpenDay={onOpenDay} />
 
   return (
     <ol className={styles.week}>

@@ -1,0 +1,118 @@
+.grid {
+  min-width: 47.5rem;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.heads,
+.body {
+  display: grid;
+  grid-template-columns: 2.125rem repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.heads {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.head {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--color-text-soft);
+  font: inherit;
+  text-transform: capitalize;
+}
+
+.head[data-today] {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}
+
+.hours {
+  position: relative;
+  height: var(--h);
+  color: var(--color-text-soft);
+  font-size: var(--text-2xs);
+}
+
+.hours span {
+  position: absolute;
+}
+
+.col {
+  position: relative;
+  height: var(--h);
+  background: repeating-linear-gradient(to bottom, var(--color-line) 0 1px, transparent 1px calc(var(--hour) * 2));
+}
+
+.blk {
+  position: absolute;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 3px 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  background: var(--tone);
+  color: var(--on-tone);
+}
+
+.blk[data-tone='me'] {
+  --tone: var(--color-signal);
+  --on-tone: var(--color-on-signal);
+}
+
+.blk[data-tone='partner'] {
+  --tone: var(--color-accent);
+  --on-tone: var(--color-on-accent);
+}
+
+.blk[data-busy] {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tone) 40%, var(--color-card)) 0 6px, var(--color-card) 6px 12px);
+  color: var(--color-text);
+}
+
+.blk:hover {
+  opacity: 0.92;
+}
+
+.what {
+  overflow-wrap: anywhere;
+}
+
+.when,
+.who {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.now {
+  position: absolute;
+  left: -3px;
+  right: 0;
+  height: 2px;
+  background: var(--color-text);
+  pointer-events: none;
+}
+
+.now::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-text);
+}

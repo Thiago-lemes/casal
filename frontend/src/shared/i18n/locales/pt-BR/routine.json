@@ -3,14 +3,30 @@
   "new": "Novo bloco",
   "loadError": "Não deu para carregar a rotina",
   "busy": "Ocupado",
-  "views": { "label": "Visão da rotina", "day": "Dia", "week": "Semana", "free": "Horários livres" },
-  "nav": { "prev": "Anterior", "next": "Próximo", "today": "Hoje" },
+  "views": {
+    "label": "Visão da rotina",
+    "day": "Dia",
+    "week": "Semana",
+    "free": "Horários livres"
+  },
+  "nav": {
+    "prev": "Anterior",
+    "next": "Próximo",
+    "today": "Hoje"
+  },
   "empty": {
     "title": "Monte a sua rotina",
     "body": "Cadastre os blocos da sua semana (trabalho, estudo, treino) e veja os dois lado a lado e quando os dois estão livres."
   },
-  "day": { "you": "Você", "empty": "Nada marcado neste dia." },
-  "week": { "free": "Nada marcado", "openDay": "Abrir {{day}}" },
+  "day": {
+    "you": "Você",
+    "empty": "Nada marcado neste dia."
+  },
+  "week": {
+    "free": "Nada marcado",
+    "openDay": "Abrir {{day}}",
+    "now": "Agora, {{time}}"
+  },
   "free": {
     "min": "Pelo menos",
     "none": {
@@ -18,7 +34,12 @@
       "body": "Não há uma janela de {{min}} ou mais em que os dois estejam livres neste dia."
     }
   },
-  "now": { "title": "Quem está onde agora", "free": "Livre agora", "busy": "Ocupado até {{until}}", "doing": "{{title}} até {{until}}" },
+  "now": {
+    "title": "Quem está onde agora",
+    "free": "Livre agora",
+    "busy": "Ocupado até {{until}}",
+    "doing": "{{title}} até {{until}}"
+  },
   "category": {
     "work": "Trabalho",
     "study": "Estudo",
@@ -28,9 +49,25 @@
     "home": "Tempo em casa",
     "other": "Outro"
   },
-  "weekday": { "mon": "Seg", "tue": "Ter", "wed": "Qua", "thu": "Qui", "fri": "Sex", "sat": "Sáb", "sun": "Dom" },
-  "recurrence": { "weekly": "Toda semana", "once": "Só uma vez" },
-  "interval": { "1": "Toda semana", "2": "Semana sim, semana não", "3": "A cada 3 semanas", "4": "A cada 4 semanas" },
+  "weekday": {
+    "mon": "Seg",
+    "tue": "Ter",
+    "wed": "Qua",
+    "thu": "Qui",
+    "fri": "Sex",
+    "sat": "Sáb",
+    "sun": "Dom"
+  },
+  "recurrence": {
+    "weekly": "Toda semana",
+    "once": "Só uma vez"
+  },
+  "interval": {
+    "1": "Toda semana",
+    "2": "Semana sim, semana não",
+    "3": "A cada 3 semanas",
+    "4": "A cada 4 semanas"
+  },
   "exception": {
     "badge": "horário alterado",
     "skip": "Não vou neste dia",
@@ -40,7 +77,9 @@
     "clear": "Voltar ao horário normal",
     "editBlock": "Editar o bloco"
   },
-  "notice": { "overlaps": "Salvo. Este bloco se sobrepõe a: {{names}}." },
+  "notice": {
+    "overlaps": "Salvo. Este bloco se sobrepõe a: {{names}}."
+  },
   "editor": {
     "new": "Novo bloco",
     "edit": "Editar bloco",

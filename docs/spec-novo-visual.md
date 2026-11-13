@@ -537,6 +537,7 @@ O que a V3 a V6 entregaram (e o que ficou de fora):
 Conferência no navegador (13 de novembro de 2026), com um Chrome controlado por script, dados de API simulados e o canvas renderizado localmente:
 
 - **Comparadas com o protótipo e ajustadas:** Hoje, Lembretes, Tarefas, Casa, Perfil e Compras no desktop (tiles em fileiras, quadro de três colunas, formulário fixo em Lembretes, atalhos em Casa, miniaturas de tema, card "Terminou a compra?"). Notas ganhou `Check` e `Tag` de visibilidade.
-- **Ainda sem comparação com o protótipo, só com os tokens novos:** Semana (grade de sete dias), Notas (nota aberta ao lado da grade), Finanças (card de acerto e barra 50/50) e Metas. Foram vistas apenas com dados vazios.
+- **Metas** e **Semana** também foram comparadas: os cartões de Metas seguem o protótipo (tipo, tag, número grande, faixa do casal) e os blocos da Semana passaram a ser cheios, azul para você e laranja para o parceiro. Faltam em Metas os sete dias do hábito e os chips de ação nos cartões; na Semana, a grade por hora com a linha "agora" e o tile de tempo livre a dois.
+- **Finanças** foi lida no protótipo mas não reorganizada: o protótipo junta Acerto, gasto, orçamento, últimos gastos e categorias numa só tela de Resumo, e o app mantém as quatro abas atuais (decisão da spec). **Notas** continua sem a nota aberta ao lado da grade.
 - Detalhes do protótipo que a API não entrega continuam fora (ver "Diferenças entre protótipo e dados").
 

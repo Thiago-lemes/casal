@@ -72,25 +72,27 @@
   padding: var(--space-1) var(--space-3);
   border: 0;
   border-radius: var(--radius-m);
-  color: var(--color-text);
   text-align: left;
-  background: color-mix(in srgb, var(--tone) 20%, var(--color-card));
+  background: var(--tone);
+  color: var(--on-tone);
 }
 
 .item[data-tone='me'] {
-  --tone: var(--color-person-a);
+  --tone: var(--color-signal);
+  --on-tone: var(--color-on-signal);
 }
 
 .item[data-tone='partner'] {
-  --tone: var(--color-person-b);
+  --tone: var(--color-accent);
+  --on-tone: var(--color-on-accent);
 }
 
 .item:hover {
-  background: color-mix(in srgb, var(--tone) 32%, var(--color-card));
+  opacity: 0.92;
 }
 
 .item[data-busy] {
-  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tone) 16%, var(--color-card)) 0 6px, var(--color-card) 6px 12px);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tone) 40%, var(--color-card)) 0 6px, var(--color-card) 6px 12px);
 }
 
 .time {
@@ -112,7 +114,8 @@
 
 .who {
   flex: none;
-  color: var(--color-text-soft);
+  color: inherit;
+  opacity: 0.85;
   font-size: var(--text-xs);
 }
 
@@ -140,4 +143,12 @@
     gap: 0 var(--space-2);
     padding: var(--space-2);
   }
+
+  .what {
+    flex: 1 1 100%;
+  }
+}
+
+.item[data-busy] {
+  color: var(--color-text);
 }

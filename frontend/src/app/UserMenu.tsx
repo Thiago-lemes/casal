@@ -1,5 +1,5 @@
 import * as Menu from '@radix-ui/react-dropdown-menu'
-import { Bell, BellOff, BellRing, CalendarClock, Compass, Globe, LogOut, MessageSquareText, Monitor, Moon, Palette, Sun, Target, UserRound } from 'lucide-react'
+import { Bell, BellOff, BellRing, CalendarClock, Compass, Globe, LogOut, MessageSquareText, Monitor, Moon, Sun, Target, UserRound } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
@@ -12,8 +12,8 @@ import { restartTour } from '@/features/onboarding/progress'
 import { usePush } from '@/features/push/hooks'
 import { LANGUAGES } from '@/shared/i18n'
 import type { Language } from '@/shared/i18n'
-import { usePalette, useTheme } from '@/shared/theme'
-import type { PaletteChoice, ThemeChoice } from '@/shared/theme'
+import { useTheme } from '@/shared/theme'
+import type { ThemeChoice } from '@/shared/theme'
 import styles from './UserMenu.module.css'
 
 const themes: { value: ThemeChoice; key: string; icon: LucideIcon }[] = [
@@ -21,23 +21,19 @@ const themes: { value: ThemeChoice; key: string; icon: LucideIcon }[] = [
   { value: 'light', key: 'themeLight', icon: Sun },
   { value: 'dark', key: 'themeDark', icon: Moon },
 ]
-const palettes: { value: PaletteChoice; key: string }[] = [
-  { value: 'blue', key: 'paletteBlue' },
-  { value: 'orange', key: 'paletteOrange' },
-]
 const languageNames: Record<Language, string> = { 'pt-BR': 'Português', en: 'English' }
 
-/** Avatar da conta; abre tema, avisos, idioma e sair. `side` diz para que lado o menu abre. */
-export function UserMenu({ side = 'top' }: { side?: 'top' | 'bottom' }) {
+/** Avatar de quem usa (azul), com a bolinha do parceiro; abre perfil, tema, avisos, idioma e sair. */
+export function UserMenu({ side = 'bottom' }: { side?: 'top' | 'bottom' }) {
   const { t, i18n } = useTranslation()
   const me = useMe().data
   const [theme, setTheme] = useTheme()
-  const [palette, setPalette] = usePalette()
   const logout = useLogout()
   const navigate = useNavigate()
   const push = usePush()
   const household = useHousehold().data
   const { t: tp } = useTranslation('push')
+  const partner = household?.members.find((m) => m.id !== me?.id)
   const current: Language = i18n.language.startsWith('en') ? 'en' : 'pt-BR'
   const [feedbackOpen, setFeedbackOpen] = useState(false)
 
@@ -47,13 +43,17 @@ export function UserMenu({ side = 'top' }: { side?: 'top' | 'bottom' }) {
     <>
     <Menu.Root>
       <Menu.Trigger className={styles.trigger} data-tour="account" aria-label={t('userMenu.label', { name: me.name })}>
-        <Avatar name={me.name} />
-        <span className={styles.triggerName}>{me.name}</span>
+        <Avatar name={me.name} tone="me" />
+        {partner && (
+          <span className={styles.partnerDot} aria-hidden="true">
+            {partner.name.trim()[0]?.toUpperCase()}
+          </span>
+        )}
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Content className={styles.content} side={side} align="start" sideOffset={8} collisionPadding={12}>
+        <Menu.Content className={styles.content} side={side} align="end" sideOffset={8} collisionPadding={12}>
           <div className={styles.who}>
-            <Avatar name={me.name} />
+            <Avatar name={me.name} tone="me" />
             <div className={styles.whoText}>
               <p className={styles.name}>{me.name}</p>
               <p className={styles.email}>{me.email}</p>
@@ -88,21 +88,6 @@ export function UserMenu({ side = 'top' }: { side?: 'top' | 'bottom' }) {
               {themes.map(({ value, key, icon: Icon }) => (
                 <Menu.RadioItem key={value} value={value} className={styles.item}>
                   <Icon className={styles.icon} aria-hidden="true" />
-                  {t(`settings.${key}`)}
-                  <Menu.ItemIndicator className={styles.check} aria-hidden="true" />
-                </Menu.RadioItem>
-              ))}
-            </Menu.RadioGroup>
-          </Menu.Group>
-
-          <Menu.Separator className={styles.separator} />
-
-          <Menu.Group>
-            <Menu.Label className={styles.label}>{t('settings.palette')}</Menu.Label>
-            <Menu.RadioGroup value={palette} onValueChange={(v) => setPalette(v as PaletteChoice)}>
-              {palettes.map(({ value, key }) => (
-                <Menu.RadioItem key={value} value={value} className={styles.item}>
-                  <Palette className={styles.icon} aria-hidden="true" />
                   {t(`settings.${key}`)}
                   <Menu.ItemIndicator className={styles.check} aria-hidden="true" />
                 </Menu.RadioItem>

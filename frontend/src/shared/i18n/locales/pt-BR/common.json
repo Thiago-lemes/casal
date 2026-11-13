@@ -7,7 +7,11 @@
     "main": "Navegação principal",
     "tasks": "Tarefas",
     "goals": "Metas",
-    "finance": "Finanças"
+    "finance": "Finanças",
+    "reminders": "Lembretes",
+    "shopping": "Compras",
+    "notes": "Notas",
+    "newReminder": "Novo lembrete"
   },
   "routineSoon": "Em breve",
   "actions": {
@@ -21,9 +25,6 @@
     "themeSystem": "Sistema",
     "themeLight": "Claro",
     "themeDark": "Escuro",
-    "palette": "Cor",
-    "paletteBlue": "Azul",
-    "paletteOrange": "Laranja",
     "language": "Idioma",
     "signOut": "Sair da conta"
   },
@@ -135,5 +136,13 @@
         "hint": "Bloco dos dois, os dois editam."
       }
     }
+  },
+  "notifications": {
+    "title": "Avisos",
+    "none": "Avisos, nada novo",
+    "badge_one": "Avisos, {{count}} novo",
+    "badge_other": "Avisos, {{count}} novos",
+    "live_one": "{{count}} aviso novo",
+    "live_other": "{{count}} avisos novos"
   }
 }

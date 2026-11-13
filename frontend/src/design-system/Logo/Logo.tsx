@@ -22,16 +22,21 @@ function half(cx: number, side: 'left' | 'right') {
   return `M${cx} ${CY - R} A${R} ${R} 0 0 ${side === 'left' ? 0 : 1} ${cx} ${CY + R} Z`
 }
 
-/** Dois olhos e um sorriso em `currentColor`; `wink` troca o olho direito por uma piscadinha. */
+/**
+ * Dois olhos e um sorriso em `currentColor`; `wink` troca o olho direito por uma piscadinha.
+ * Os olhos do rosto sem piscadinha fecham por instantes de tempos em tempos (um "o" pisca, o outro já está piscando).
+ */
 function Face({ cx, wink = false }: { cx: number; wink?: boolean }) {
   return (
     <>
-      <circle cx={cx - 7} cy={34} r={3} fill="currentColor" />
-      {wink ? (
-        <path d={`M${cx + 3} 35 Q${cx + 7} 30.5 ${cx + 11} 35`} fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" />
-      ) : (
-        <circle cx={cx + 7} cy={34} r={3} fill="currentColor" />
-      )}
+      <g className={wink ? undefined : styles.blink}>
+        <circle cx={cx - 7} cy={34} r={3} fill="currentColor" />
+        {wink ? (
+          <path d={`M${cx + 3} 35 Q${cx + 7} 30.5 ${cx + 11} 35`} fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" />
+        ) : (
+          <circle cx={cx + 7} cy={34} r={3} fill="currentColor" />
+        )}
+      </g>
       <path d={`M${cx - 9} 44.5 Q${cx} 55 ${cx + 9} 44.5`} fill="none" stroke="currentColor" strokeWidth={3.6} strokeLinecap="round" />
     </>
   )

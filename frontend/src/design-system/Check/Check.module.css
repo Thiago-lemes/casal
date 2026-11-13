@@ -1,0 +1,57 @@
+.check {
+  position: relative;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.check:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* o círculo de 26 px dentro do alvo de 44 */
+.check::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2px solid var(--color-text-soft);
+  border-radius: 50%;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+/* a marca */
+.check[aria-checked='true']::before {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  animation: pop var(--dur-slow) var(--ease-out);
+}
+
+.check[aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 14px;
+  width: 8px;
+  height: 13px;
+  border: solid var(--color-on-accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

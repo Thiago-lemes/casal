@@ -1,0 +1,30 @@
+.track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+.lg {
+  height: 12px;
+  border-radius: 6px;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-signal);
+  transform-origin: left;
+  animation: fill 800ms var(--ease-out) 300ms backwards;
+}
+
+.duo {
+  background: linear-gradient(90deg, var(--color-signal) 0 50%, var(--color-accent) 50% 100%);
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}

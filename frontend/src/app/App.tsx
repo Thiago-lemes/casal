@@ -19,6 +19,10 @@ const GoalsRoute = lazy(() => import('./GoalsRoute').then((m) => ({ default: m.G
 const GoalRoute = lazy(() => import('./GoalsRoute').then((m) => ({ default: m.GoalRoute })))
 const AdminApp = lazy(() => import('@/features/admin/AdminApp').then((m) => ({ default: m.AdminApp })))
 const TasksRoute = lazy(() => import('./TasksRoute').then((m) => ({ default: m.TasksRoute })))
+// vitrine dos componentes nos dois temas: só existe em desenvolvimento (rota /dev/design), nunca no build
+const DesignDemo = import.meta.env.DEV
+  ? lazy(() => import('@/design-system/Demo/DesignDemo').then((m) => ({ default: m.DesignDemo })))
+  : null
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -46,6 +50,16 @@ export function App() {
               </Suspense>
             }
           />
+          {DesignDemo && (
+            <Route
+              path="/dev/design"
+              element={
+                <Suspense fallback={null}>
+                  <DesignDemo />
+                </Suspense>
+              }
+            />
+          )}
           <Route element={<RequireAuth />}>
             <Route element={<Shell />}>
               <Route

@@ -1,0 +1,38 @@
+/* o visual de chip; Tabs e ChoiceGroup o reaproveitam com `composes` */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--chip-bg, var(--color-surface));
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.chip:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chip[aria-pressed='true'],
+.on {
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+}

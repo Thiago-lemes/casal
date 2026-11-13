@@ -1,7 +1,10 @@
+/* alvo de 44 px com o avatar de 34 px dentro; a bolinha do parceiro marca "casal completo" */
 .trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
@@ -9,24 +12,23 @@
   color: inherit;
 }
 
-/* o nome só aparece no trilho do desktop; na barra inferior fica só o avatar */
-.triggerName {
-  display: none;
-  font-weight: 600;
-}
-
-@media (min-width: 48rem) {
-  .trigger {
-    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
-  }
-
-  .trigger:hover {
-    background: var(--color-hero-hover);
-  }
-
-  .triggerName {
-    display: inline;
-  }
+.partnerDot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--color-bg);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: 0.5rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .content {
@@ -99,7 +101,7 @@
 }
 
 .item[data-highlighted] {
-  background: var(--color-accent-wash);
+  background: var(--color-surface-2);
 }
 
 .item[data-state='checked'] {

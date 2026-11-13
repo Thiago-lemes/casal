@@ -1,0 +1,70 @@
+.page {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100dvh;
+}
+
+/* cada coluna é um tema inteiro (data-theme-scope) */
+.column {
+  flex: 1 1 24rem;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.h1 {
+  font-size: var(--text-2xl);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.logo {
+  height: 2.5rem;
+}
+
+.mark {
+  height: 2rem;
+}
+
+.onAccent {
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--color-accent);
+}
+
+.soft {
+  color: var(--color-text-soft);
+}
+
+.skeletons {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.full {
+  width: 100%;
+  margin-top: var(--space-4);
+}

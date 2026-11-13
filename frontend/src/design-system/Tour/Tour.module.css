@@ -10,7 +10,7 @@
 .scrim {
   position: fixed;
   pointer-events: auto;
-  background: color-mix(in srgb, var(--color-hero) 72%, transparent);
+  background: var(--color-scrim);
   transition:
     top var(--dur-base) var(--ease-out),
     left var(--dur-base) var(--ease-out),

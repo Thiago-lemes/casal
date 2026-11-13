@@ -1,22 +1,34 @@
 .shell {
   min-height: 100dvh;
-  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--bar-h) + 2 * var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.column {
+  min-width: 0;
 }
 
 .main {
   min-width: 0;
 }
 
-/* topo no celular: avatar e nome do app; fica fixo ao rolar */
+/* topo: logo à esquerda, sino e avatar à direita; fixo ao rolar */
 .top {
   position: sticky;
   top: 0;
   z-index: 9;
-  background: var(--color-bg);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
+  min-height: var(--tap);
   padding: calc(var(--space-3) + env(safe-area-inset-top)) var(--space-4) var(--space-1);
+  background: var(--color-bg);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .brandMobile {
@@ -27,93 +39,103 @@
   display: none;
 }
 
+/* barra inferior em pílula: 64 px, raio 32, flutuando a 16 px das bordas */
 .nav {
   position: fixed;
-  inset: auto 0 0 0;
+  inset: auto var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
   z-index: 10;
-  height: calc(var(--bar-h) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  display: flex;
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-line);
+  height: var(--bar-h);
+  border-radius: calc(var(--bar-h) / 2);
+  background: var(--color-surface-2);
 }
 
 .items {
   display: grid;
-  flex: 1;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  height: var(--bar-h);
-}
-
-/* Semana: no celular fica no menu do avatar */
-.items li.desktopOnly {
-  display: none;
-}
-
-/* no celular a conta está no topo; este é o avatar do trilho do desktop */
-.account {
-  display: none;
-}
-
-.topAccount {
-  display: grid;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--space-2);
 }
 
 .items li {
   display: grid;
+  place-items: center;
 }
 
-.link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
+.items li.desktopOnly {
+  display: none;
+}
+
+.link,
+.add {
+  display: grid;
+  place-items: center;
+  width: 3rem; /* 48 */
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--color-text-soft);
+  font-family: var(--font-text);
   font-weight: 600;
-  font-size: var(--text-xs);
   text-decoration: none;
-  text-align: center;
-}
-
-.icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  stroke-width: 1.75;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
 
 .link:global(.active) {
-  color: var(--color-text);
-  box-shadow: inset 0 3px 0 var(--color-accent);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
 }
 
-.link[aria-disabled='true'] {
-  opacity: 0.6;
+.add {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-.soon {
+.add:hover {
+  background: var(--color-accent-press);
+}
+
+.icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 1.8;
+}
+
+/* no celular não há rótulo visível; o nome fica para o leitor de tela */
+.text,
+.addText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.railFoot {
   display: none;
-  font-size: var(--text-xs);
-  font-weight: 400;
 }
 
 @media (min-width: 48rem) {
-  /* o trilho é o campo de laranja; o conteúdo é uma folha com o canto de dentro arredondado */
   .shell {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
     padding-bottom: 0;
-    background: var(--color-hero);
+  }
+
+  /* faixa do topo no desktop: só sino e avatar, à direita, rolando com a página */
+  .column {
+    grid-column: 2;
   }
 
   .top {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 11;
-    width: var(--rail-w);
-    padding: var(--space-6) var(--space-5) 0;
-    background: transparent;
-    color: var(--color-on-hero);
+    position: static;
+    justify-content: flex-end;
+    padding: var(--space-4) var(--space-6) 0 var(--space-4);
   }
 
   .brandMobile {
@@ -122,98 +144,99 @@
 
   .brandRail {
     display: block;
-    height: 2.5rem;
+    height: 2.125rem;
+    margin: var(--space-4) 0 var(--space-5) 0.75rem;
+    align-self: flex-start;
   }
 
-  /* na paleta laranja o trilho é laranja: a logo troca para a versão escura/creme */
-  :global(:root[data-palette='orange']) .brandRail {
-    --logo-ink: #15171b;
-    --logo-a: #15171b;
-    --logo-b: #fff6ee;
-    --logo-face-a: #fff6ee;
-    --logo-face-b: #15171b;
-  }
-
-  .main {
-    margin-left: var(--rail-w);
-    min-height: 100dvh;
-    background: var(--color-bg);
-    border-radius: var(--radius-l) 0 0 var(--radius-l);
-  }
-
-  /* fixo: o trilho e o avatar não rolam com a página */
+  /* menu lateral plano: mesma cor da página, sem trilho colorido */
   .nav {
     position: fixed;
     inset: 0 auto 0 0;
     width: var(--rail-w);
     height: 100dvh;
+    display: flex;
     flex-direction: column;
-    padding: 5rem var(--space-4) var(--space-4);
-    background: transparent;
-    color: var(--color-on-hero);
-    border-top: 0;
-  }
-
-  .items li.desktopOnly {
-    display: grid;
+    padding: var(--space-3) var(--space-3) var(--space-4);
+    border-radius: 0;
+    background: var(--color-bg);
+    overflow-y: auto;
   }
 
   .items {
-    flex: none;
-    grid-auto-flow: row;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-1);
     height: auto;
+    padding: 0;
   }
 
-  /* pé do trilho: avatar e nome; sobre o laranja o avatar é escuro */
-  .topAccount {
-    display: none;
+  .items li,
+  .items li.desktopOnly {
+    display: block;
   }
 
-  .account {
-    display: grid;
-    margin-top: auto;
-    place-items: stretch;
-    --avatar-bg: var(--color-cta);
-    --avatar-fg: var(--color-on-cta);
+  .addCell {
+    display: none !important;
   }
 
   .link {
-    flex-direction: row;
-    justify-content: flex-start;
+    display: flex;
+    align-items: center;
     gap: var(--space-3);
+    width: auto;
     height: var(--tap);
     padding: 0 var(--space-4);
-    border-radius: var(--radius-pill);
-    color: var(--color-on-hero);
-    font-size: var(--text-md);
-    text-align: left;
+    font-size: var(--text-base);
   }
 
-  .text {
-    display: grid;
+  .link:hover:not(:global(.active)) {
+    background: var(--color-surface-2);
+    color: var(--color-text);
   }
 
-  .link:hover:not([aria-disabled='true']) {
-    background: var(--color-hero-hover);
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
-  .link:global(.active) {
-    background: var(--color-cta);
-    color: var(--color-on-cta);
-    box-shadow: none;
-  }
-
-  .link[aria-disabled='true'] {
-    opacity: 0.85;
+  .text,
+  .addText {
+    position: static;
+    width: auto;
     height: auto;
-    min-height: var(--tap);
-    padding-block: var(--space-1);
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
   }
 
-  .soon {
+  .railFoot {
     display: block;
-    color: inherit;
+    margin-top: auto;
+    padding-top: var(--space-4);
+  }
+
+  .add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    height: 3rem;
+    font-size: var(--text-base);
+  }
+
+  .main {
+    padding-left: var(--space-4);
+  }
+}
+
+/* telas largas: o conteúdo não estica além de 80 rem */
+@media (min-width: 100.0625rem) {
+  .column {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
   }
 }

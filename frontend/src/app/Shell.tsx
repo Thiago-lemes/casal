@@ -1,66 +1,112 @@
-import { CalendarClock, House, LayoutDashboard, ListChecks, Target, Wallet } from 'lucide-react'
+import { BellRing, FileText, House, LayoutDashboard, ListChecks, Plus, ShoppingCart, Target, Wallet, Calendar } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useHousehold } from '@/features/household/hooks'
 import { Logo } from '@/design-system'
+import { useMe } from '@/features/auth/hooks'
+import { useHousehold } from '@/features/household/hooks'
+import { Composer } from '@/features/reminders/Composer'
+import { useReminderActions } from '@/features/reminders/hooks'
 import { APP_NAME } from '@/shared/config'
+import { NotificationBell } from './NotificationBell'
 import styles from './Shell.module.css'
 import { UserMenu } from './UserMenu'
+import { useBellCount } from './useBellCount'
 
-type Item = { to: string; key: string; icon: LucideIcon; end?: boolean; /** no celular sai da barra e vai para o menu do avatar */ desktopOnly?: boolean }
+type Item = {
+  to: string
+  key: string
+  icon: LucideIcon
+  end?: boolean
+  /** na barra do celular (as demais ficam em Casa e no menu do avatar) */
+  mobile?: boolean
+  /** só com casal formado */
+  needsHousehold?: boolean
+}
 
+/** Ordem do menu lateral do desktop; Finanças e Metas ficam sempre (desligados, a página convida a ligar). */
 const items: Item[] = [
-  { to: '/', key: 'today', icon: LayoutDashboard, end: true },
-  { to: '/routine', key: 'routine', icon: CalendarClock, desktopOnly: true },
-  { to: '/tasks', key: 'tasks', icon: ListChecks },
-  { to: '/home', key: 'home', icon: House },
+  { to: '/', key: 'today', icon: LayoutDashboard, end: true, mobile: true },
+  { to: '/routine', key: 'routine', icon: Calendar },
+  { to: '/tasks', key: 'tasks', icon: ListChecks, mobile: true },
+  { to: '/reminders', key: 'reminders', icon: BellRing, needsHousehold: true },
+  { to: '/shopping', key: 'shopping', icon: ShoppingCart, needsHousehold: true },
+  { to: '/notes', key: 'notes', icon: FileText, needsHousehold: true },
+  { to: '/finance', key: 'finance', icon: Wallet, mobile: true, needsHousehold: true },
+  { to: '/goals', key: 'goals', icon: Target, needsHousehold: true },
+  { to: '/home', key: 'home', icon: House, mobile: true },
 ]
 
-/** Módulo opcional: sempre na navegação (antes de Casa); o casal liga dentro da página. */
-const finance: Item = { to: '/finance', key: 'finance', icon: Wallet }
-
-/** Módulo opcional: como a Semana, no celular sai da barra e vai para o menu do avatar. */
-const goals: Item = { to: '/goals', key: 'goals', icon: Target, desktopOnly: true }
-
-/** Moldura do app: barra inferior no celular, trilho no desktop; o avatar da conta fica no topo (celular) ou no pé do trilho (desktop). */
+/** Moldura do app: barra inferior em pílula no celular, menu lateral plano no desktop; sino e avatar no topo. */
 export function Shell() {
   const { t } = useTranslation()
+  const me = useMe().data
   const household = useHousehold().data
-  // Finanças e Metas ficam sempre no menu (havendo casal); desligados, a página mostra o convite para ligar.
-  const nav = [...items.slice(0, -1), ...(household ? [finance, goals] : []), items[items.length - 1]]
+  const actions = useReminderActions()
+  const bell = useBellCount()
+  const [composing, setComposing] = useState(false)
+  const nav = items.filter((i) => household || !i.needsHousehold)
+  const partner = household?.members.find((m) => m.id !== me?.id)
+  const canCompose = Boolean(me && household)
+
+  const link = ({ to, key, icon: Icon, end, mobile }: Item) => (
+    <li key={key} className={mobile ? undefined : styles.desktopOnly}>
+      <NavLink to={to} end={end} className={styles.link} data-tour={key === 'home' ? 'home' : undefined}>
+        <Icon className={styles.icon} aria-hidden="true" />
+        <span className={styles.text}>{t(`nav.${key}`)}</span>
+      </NavLink>
+    </li>
+  )
+
+  const newReminder = (
+    <button type="button" className={styles.add} onClick={() => setComposing(true)}>
+      <Plus className={styles.icon} aria-hidden="true" />
+      <span className={styles.addText}>{t('nav.newReminder')}</span>
+    </button>
+  )
+
+  // celular: o "+" ocupa o espaço do meio (3º de 5), antes do 3º item da barra
+  const mobileItems = nav.filter((i) => i.mobile)
+  const mid = 2
 
   return (
     <div className={styles.shell}>
-      <header className={styles.top}>
-        {/* celular: o avatar fica no topo, ao lado do nome; no desktop ele está no pé do trilho */}
-        <div className={styles.topAccount}>
-          <UserMenu side="bottom" />
-        </div>
-        {/* celular: fundo claro, cores da marca; desktop: trilho laranja, versão para laranja */}
-        <Logo className={styles.brandMobile} title={APP_NAME} />
-        <Logo className={styles.brandRail} tone="onDark" title={APP_NAME} />
-      </header>
-
       <nav className={styles.nav} aria-label={t('nav.main')} data-tour="nav">
+        <Logo className={styles.brandRail} title={APP_NAME} />
         <ul className={styles.items}>
-          {nav.map(({ to, key, icon: Icon, end, desktopOnly }) => (
-            <li key={key} className={desktopOnly ? styles.desktopOnly : undefined}>
-              <NavLink to={to} end={end} className={styles.link} data-tour={key === 'home' ? 'home' : undefined}>
-                <Icon className={styles.icon} aria-hidden="true" />
-                <span className={styles.text}>{t(`nav.${key}`)}</span>
-              </NavLink>
-            </li>
-          ))}
+          {nav.flatMap((item) => {
+            const cell = link(item)
+            return canCompose && item.mobile && mobileItems.indexOf(item) === mid
+              ? [<li key="add" className={styles.addCell}>{newReminder}</li>, cell]
+              : [cell]
+          })}
         </ul>
-        <div className={styles.account}>
-          <UserMenu />
-        </div>
+        {canCompose && <div className={styles.railFoot}>{newReminder}</div>}
       </nav>
 
-      <main className={styles.main}>
-        <Outlet />
-      </main>
+      <div className={styles.column}>
+        <header className={styles.top}>
+          <Logo className={styles.brandMobile} title={APP_NAME} />
+          <div className={styles.actions}>
+            <NotificationBell count={bell} />
+            <UserMenu />
+          </div>
+        </header>
+        <main className={styles.main}>
+          <Outlet />
+        </main>
+      </div>
+
+      {canCompose && me && (
+        <Composer
+          open={composing}
+          onOpenChange={setComposing}
+          me={me}
+          partner={partner}
+          actions={actions}
+        />
+      )}
     </div>
   )
 }

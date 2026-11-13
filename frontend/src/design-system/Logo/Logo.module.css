@@ -10,11 +10,11 @@
 }
 
 .ink {
-  fill: var(--logo-ink, light-dark(#12204a, #eef1ff));
+  fill: var(--logo-ink, light-dark(#12204a, #eef0f8));
 }
 
 .inkLine {
-  stroke: var(--logo-ink, light-dark(#12204a, #eef1ff));
+  stroke: var(--logo-ink, light-dark(#12204a, #eef0f8));
 }
 
 .a {
@@ -22,31 +22,50 @@
 }
 
 .b {
-  fill: var(--logo-b, light-dark(#f26a1b, #f98a42));
+  fill: var(--logo-b, #f26a1b);
 }
 
+/* claro: branco sobre o azul e tinta sobre o laranja; escuro: tinta nas duas metades */
 .faceA {
-  color: var(--logo-face-a, light-dark(#fff6ee, #0d1330));
+  color: var(--logo-face-a, light-dark(#ffffff, #0b1230));
 }
 
 .faceB {
-  color: var(--logo-face-b, light-dark(#fff6ee, #0d1330));
+  color: var(--logo-face-b, light-dark(#12204a, #0b1230));
 }
 
 /* sobre o laranja da interface: metades escura e creme, rosto invertido em cada uma */
 .onAccent {
-  --logo-ink: #15171b;
-  --logo-a: #15171b;
+  --logo-ink: #0b1230;
+  --logo-a: #0b1230;
   --logo-b: #fff6ee;
   --logo-face-a: #fff6ee;
-  --logo-face-b: #15171b;
+  --logo-face-b: #0b1230;
 }
 
 /* sobre um fundo escuro que não muda com o tema (ex.: a faixa azul do login): sempre as cores do tema escuro */
 .onDark {
-  --logo-ink: #eef1ff;
+  --logo-ink: #eef0f8;
   --logo-a: #6d8bff;
-  --logo-b: #f98a42;
-  --logo-face-a: #0d1330;
-  --logo-face-b: #0d1330;
+  --logo-b: #f26a1b;
+  --logo-face-a: #0b1230;
+  --logo-face-b: #0b1230;
+}
+
+/* os olhos fecham por cerca de 200 ms a cada 6 s */
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 6s infinite;
+}
+
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.1);
+  }
 }

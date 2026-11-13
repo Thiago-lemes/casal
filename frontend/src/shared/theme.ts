@@ -1,9 +1,14 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 export type ThemeChoice = 'system' | 'light' | 'dark'
-export type PaletteChoice = 'blue' | 'orange'
+
 const KEY = 'casal.theme'
-const PALETTE_KEY = 'casal.palette'
+const MOTION_KEY = 'casal.motion'
+/** A paleta laranja opcional foi removida: o valor antigo é apagado na primeira abertura. */
+const OLD_PALETTE_KEY = 'casal.palette'
+
+/** Cor da barra do navegador em cada tema (o mesmo valor de --c-ground). */
+export const BAR_COLOR = { light: '#EEF1F8', dark: '#0B1230' } as const
 
 function read(): ThemeChoice {
   try {
@@ -14,30 +19,12 @@ function read(): ThemeChoice {
   }
 }
 
-let sessionPalette: PaletteChoice = 'blue' // vale quando não há armazenamento
-
-function readPalette(): PaletteChoice {
-  try {
-    return localStorage.getItem(PALETTE_KEY) === 'orange' ? 'orange' : 'blue'
-  } catch {
-    return sessionPalette
-  }
-}
-
-function applyPalette(p: PaletteChoice) {
-  const root = document.documentElement
-  if (p === 'orange') root.setAttribute('data-palette', 'orange')
-  else root.removeAttribute('data-palette')
-  applyBarColor()
-}
-
-/** A barra do navegador acompanha o tema e a paleta efetivos. */
+/** A barra do navegador acompanha o tema efetivo. */
 function applyBarColor() {
   const root = document.documentElement
   const theme = root.getAttribute('data-theme')
   const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-  const orange = root.getAttribute('data-palette') === 'orange'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1C1A19' : orange ? '#F26A1B' : '#E9EBEF')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? BAR_COLOR.dark : BAR_COLOR.light)
 }
 
 function apply(choice: ThemeChoice) {
@@ -47,10 +34,31 @@ function apply(choice: ThemeChoice) {
   applyBarColor()
 }
 
-/** Aplica o tema salvo antes do primeiro desenho, para não piscar. */
+function readMotion(): boolean {
+  try {
+    return localStorage.getItem(MOTION_KEY) === 'reduced'
+  } catch {
+    return false
+  }
+}
+
+/** "Menos movimento": a mesma regra do prefers-reduced-motion, escolhida no Perfil. */
+function applyMotion(reduced: boolean) {
+  const root = document.documentElement
+  if (reduced) root.setAttribute('data-motion', 'reduced')
+  else root.removeAttribute('data-motion')
+}
+
+/** Aplica o tema e a preferência de movimento salvos antes do primeiro desenho, para não piscar. */
 export function initTheme() {
+  try {
+    localStorage.removeItem(OLD_PALETTE_KEY)
+  } catch {
+    /* sem armazenamento: nada a limpar */
+  }
+  document.documentElement.removeAttribute('data-palette')
   apply(read())
-  applyPalette(readPalette())
+  applyMotion(readMotion())
 }
 
 export function useTheme() {
@@ -71,38 +79,21 @@ export function useTheme() {
   return [choice, update] as const
 }
 
-// A paleta é compartilhada: todas as instâncias do hook (menu do celular e do desktop) e as outras abas veem o mesmo valor.
-const paletteListeners = new Set<() => void>()
+/** Chave "Menos movimento" do Perfil. Devolve se está ligada e como mudar. */
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState<boolean>(readMotion)
 
-function subscribePalette(listener: () => void) {
-  paletteListeners.add(listener)
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === PALETTE_KEY || e.key === null) {
-      applyPalette(readPalette())
-      listener()
-    }
-  }
-  window.addEventListener('storage', onStorage)
-  return () => {
-    paletteListeners.delete(listener)
-    window.removeEventListener('storage', onStorage)
-  }
-}
+  useEffect(() => applyMotion(reduced), [reduced])
 
-export function usePalette() {
-  const palette = useSyncExternalStore(subscribePalette, readPalette, () => 'blue' as PaletteChoice)
-
-  const update = useCallback((next: PaletteChoice) => {
-    sessionPalette = next
+  const update = useCallback((next: boolean) => {
     try {
-      if (next === 'blue') localStorage.removeItem(PALETTE_KEY)
-      else localStorage.setItem(PALETTE_KEY, next)
+      if (next) localStorage.setItem(MOTION_KEY, 'reduced')
+      else localStorage.removeItem(MOTION_KEY)
     } catch {
       /* sem armazenamento: vale só nesta sessão */
     }
-    applyPalette(next)
-    paletteListeners.forEach((l) => l())
+    setReduced(next)
   }, [])
 
-  return [palette, update] as const
+  return [reduced, update] as const
 }

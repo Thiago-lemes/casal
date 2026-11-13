@@ -1,20 +1,26 @@
 /*
- * Tokens do app. Duas camadas: valores crus (--c-*) e papéis (--color-*).
- * Componentes só usam papéis. O tema vem de data-theme no <html>
- * ("light" | "dark"); sem atributo, segue o sistema.
+ * Tokens do app, tema "Noite tinta" (escuro) e "Dia claro" (claro).
+ * Duas camadas: valores crus (--c-*) e papéis (--color-*). Componentes só usam papéis.
+ * O tema vem de data-theme no <html> ("light" | "dark"); sem atributo, segue o sistema.
+ * Fonte dos valores: docs/spec-novo-visual.md (seção 1) e o protótipo que ela cita.
  */
 :root {
-  --font-text: 'Barlow', system-ui, sans-serif;
-  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --font-text: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 
-  /* escala fixa (razão ~1.2), em rem */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-md: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.625rem;
-  --text-2xl: 2.125rem;
-  --text-date: 3.5rem;
+  /* escala de texto, em rem (16 px = 1 rem) */
+  --text-2xs: 0.75rem; /* 12: rótulo em caixa alta, tag, legenda */
+  --text-xs: 0.8125rem; /* 13: texto secundário */
+  --text-sm: 0.875rem; /* 14: chip, botão de texto */
+  --text-base: 0.9375rem; /* 15: texto padrão do app */
+  --text-md: 1rem; /* 16: campo de formulário (evita o zoom do iOS) */
+  --text-lg: 1.125rem; /* 18: título de tile */
+  --text-xl: 1.5rem; /* 24: título de card grande, número de resumo */
+  --text-2xl: 1.75rem; /* 28 no celular, 34 no desktop: título de tela */
+  --text-3xl: 2.5rem; /* 40: número grande de tile */
+  --text-4xl: 3rem; /* 48: valor do acerto no desktop */
+  --text-day: 5.5rem; /* 88 no celular, 104 no desktop: dia do mês em Hoje */
+  --text-date: 3.5rem; /* legado: sai quando a tela Hoje usar --text-day (entrega V3a) */
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -26,132 +32,205 @@
 
   --radius-s: 6px;
   --radius-m: 12px;
+  --radius-field: 16px;
+  --radius-chip: 22px;
   --radius-l: 24px;
+  --radius-xl: 28px;
+  --radius-2xl: 40px;
   --radius-pill: 999px;
 
   --tap: 2.75rem; /* 44px */
-  --rail-w: 15rem;
+  --rail-w: 13.125rem; /* 210px */
   --bar-h: 4rem;
 
+  /* movimento: uma curva e quatro durações */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
   --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --dur-enter: 500ms;
 
-  /* modo claro (padrão) */
-  --c-ground: #e9ebef;
+  /* modo claro (padrão): "Dia claro" */
+  --c-ground: #eef1f8;
   --c-surface: #ffffff;
-  --c-ink: #1b1d22;
-  --c-ink-soft: #565b66;
-  --c-line: #dcdee3;
-  --c-orange: #f26a1b;
-  --c-orange-press: #d9560c;
-  --c-orange-text: #b8430a; /* laranja que passa AA como texto sobre o fundo claro */
-  --c-orange-wash: #fde7d8;
-  --c-hero: #12204a; /* campo grande das páginas e trilho: azul-tinta da logo */
-  --c-blue: #2747c9;
+  --c-surface-2: #dfe5f2;
+  --c-line: #d5dbea;
+  --c-ink: #12204a;
+  --c-ink-soft: #4a5578;
+  --c-blue: #2747c9; /* "você" */
   --c-on-blue: #ffffff;
-  --c-person-a: #2459d9;
-  --c-person-b: #0b7a5e;
+  --c-blue-text: #2747c9;
+  --c-orange: #f26a1b; /* "o parceiro" e a ação principal: o mesmo nos dois temas */
+  --c-on-orange: #15171b;
+  --c-orange-press: #d9560c;
+  --c-orange-text: #b8430a; /* laranja usado como texto */
+  --c-inverse: #12204a;
+  --c-on-inverse: #ffffff;
   --c-danger: #b42318;
   --c-on-danger: #ffffff;
-  --c-on-person: #ffffff;
   --c-ok: #1a7f4b;
+  --c-focus: #12204a;
+  --c-scrim: rgb(18 32 74 / 0.38);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --c-ground: #1c1a19;
-    --c-surface: #2b2826;
-    --c-ink: #ece8e4;
-    --c-ink-soft: #aaa29c;
-    --c-line: #413c39;
-    --c-orange: #f98a42;
+    --c-ground: #0b1230;
+    --c-surface: #151e47;
+    --c-surface-2: #1c2760;
+    --c-line: #26316a;
+    --c-ink: #eef0f8;
+    --c-ink-soft: #a9b2d6;
+    --c-blue: #6d8bff;
+    --c-on-blue: #0b1230;
+    --c-blue-text: #9db2ff;
+    --c-orange: #f26a1b;
+    --c-on-orange: #15171b;
     --c-orange-press: #ffa066;
     --c-orange-text: #ff9d5c;
-    --c-orange-wash: #40322a;
-    --c-hero: #1b2a5c;
-    --c-blue: #6d8bff;
-    --c-on-blue: #0d1330;
-    --c-person-a: #7aa2ff;
-    --c-person-b: #3fcb9e;
+    --c-inverse: #eef0f8;
+    --c-on-inverse: #0b1230;
     --c-danger: #ff8f85;
     --c-on-danger: #171412;
-    --c-on-person: #171412;
     --c-ok: #54d38d;
+    --c-focus: #f26a1b;
+    --c-scrim: rgb(4 8 24 / 0.62);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --c-ground: #1c1a19;
-  --c-surface: #2b2826;
-  --c-ink: #ece8e4;
-  --c-ink-soft: #aaa29c;
-  --c-line: #413c39;
-  --c-orange: #f98a42;
+  --c-ground: #0b1230;
+  --c-surface: #151e47;
+  --c-surface-2: #1c2760;
+  --c-line: #26316a;
+  --c-ink: #eef0f8;
+  --c-ink-soft: #a9b2d6;
+  --c-blue: #6d8bff;
+  --c-on-blue: #0b1230;
+  --c-blue-text: #9db2ff;
+  --c-orange: #f26a1b;
+  --c-on-orange: #15171b;
   --c-orange-press: #ffa066;
   --c-orange-text: #ff9d5c;
-  --c-orange-wash: #40322a;
-  --c-hero: #1b2a5c;
-  --c-blue: #6d8bff;
-  --c-on-blue: #0d1330;
-  --c-person-a: #7aa2ff;
-  --c-person-b: #3fcb9e;
+  --c-inverse: #eef0f8;
+  --c-on-inverse: #0b1230;
   --c-danger: #ff8f85;
   --c-on-danger: #171412;
-  --c-on-person: #171412;
   --c-ok: #54d38d;
+  --c-focus: #f26a1b;
+  --c-scrim: rgb(4 8 24 / 0.62);
   color-scheme: dark;
 }
 
-:root {
+/*
+ * Escopo de tema: mostra um tema dentro de outro (página de demonstração em desenvolvimento).
+ * Os valores repetem os dos blocos acima; tokens.contrast.test.ts confere que não divergem.
+ */
+[data-theme-scope='light'] {
+  --c-ground: #eef1f8;
+  --c-surface: #ffffff;
+  --c-surface-2: #dfe5f2;
+  --c-line: #d5dbea;
+  --c-ink: #12204a;
+  --c-ink-soft: #4a5578;
+  --c-blue: #2747c9;
+  --c-on-blue: #ffffff;
+  --c-blue-text: #2747c9;
+  --c-orange: #f26a1b;
+  --c-on-orange: #15171b;
+  --c-orange-press: #d9560c;
+  --c-orange-text: #b8430a;
+  --c-inverse: #12204a;
+  --c-on-inverse: #ffffff;
+  --c-danger: #b42318;
+  --c-on-danger: #ffffff;
+  --c-ok: #1a7f4b;
+  --c-focus: #12204a;
+  --c-scrim: rgb(18 32 74 / 0.38);
+  color-scheme: light;
+}
+
+[data-theme-scope='dark'] {
+  --c-ground: #0b1230;
+  --c-surface: #151e47;
+  --c-surface-2: #1c2760;
+  --c-line: #26316a;
+  --c-ink: #eef0f8;
+  --c-ink-soft: #a9b2d6;
+  --c-blue: #6d8bff;
+  --c-on-blue: #0b1230;
+  --c-blue-text: #9db2ff;
+  --c-orange: #f26a1b;
+  --c-on-orange: #15171b;
+  --c-orange-press: #ffa066;
+  --c-orange-text: #ff9d5c;
+  --c-inverse: #eef0f8;
+  --c-on-inverse: #0b1230;
+  --c-danger: #ff8f85;
+  --c-on-danger: #171412;
+  --c-ok: #54d38d;
+  --c-focus: #f26a1b;
+  --c-scrim: rgb(4 8 24 / 0.62);
+  color-scheme: dark;
+}
+
+:root,
+[data-theme-scope] {
   /* papéis */
   --color-bg: var(--c-ground);
   --color-surface: var(--c-surface);
   --color-card: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
   --color-text: var(--c-ink);
   --color-text-soft: var(--c-ink-soft);
   --color-line: var(--c-line);
-  --color-accent: var(--c-orange);
-  --color-accent-press: var(--c-orange-press);
-  --color-accent-text: var(--c-orange-text);
-  --color-accent-wash: var(--c-orange-wash);
-  --color-hero: var(--c-hero);
-  --color-on-hero: #f1f2f4;
-  --color-cta: var(--c-orange);
-  --color-on-cta: var(--color-on-accent);
-  --color-cta-hover: var(--color-accent-press);
-  --color-hero-hover: rgb(255 255 255 / 0.12);
-  --color-link: var(--color-signal);
+  --color-focus: var(--c-focus);
+  --color-scrim: var(--c-scrim);
+
+  /* azul = "você", laranja = "o parceiro" (sempre do ponto de vista de quem olha) */
   --color-signal: var(--c-blue);
   --color-on-signal: var(--c-on-blue);
-  /* texto sobre laranja é sempre tinta escura, nos dois temas */
-  --color-on-accent: #15171b;
-  --color-on-dark: #f1f2f4; /* texto sobre tinta escura fixa, nos dois temas */
+  --color-link: var(--c-blue-text);
+  --color-blue-text: var(--c-blue-text);
+  --color-accent: var(--c-orange);
+  --color-on-accent: var(--c-on-orange);
+  --color-accent-press: var(--c-orange-press);
+  --color-accent-text: var(--c-orange-text);
+  --color-person-a: var(--c-blue);
+  --color-on-person-a: var(--c-on-blue);
+  --color-person-b: var(--c-orange);
+  --color-on-person-b: var(--c-on-orange);
+
+  /* botão cheio secundário, item ativo do menu, chip ativo */
+  --color-inverse: var(--c-inverse);
+  --color-on-inverse: var(--c-on-inverse);
+
   --color-danger: var(--c-danger);
   --color-on-danger: var(--c-on-danger);
   --color-ok: var(--c-ok);
-  --color-person-a: var(--c-person-a);
-  --color-person-b: var(--c-person-b);
-  --color-on-person: var(--c-on-person);
-}
+  --color-on-dark: #f1f2f4; /* texto sobre tinta escura fixa, nos dois temas */
+  --color-accent-ink: #0b1230; /* tinta fixa sobre o laranja: botão escuro do card "próximo" */
 
-/* paleta laranja (opcional, escolhida no menu): campos grandes em laranja, ações em tinta */
-:root[data-palette='orange'] {
-  --color-hero: var(--c-orange);
-  --color-on-hero: #15171b;
-  --color-cta: #15171b;
-  --color-cta-hover: #3a3d44;
-  --color-on-cta: #f1f2f4;
-  --color-hero-hover: rgb(21 23 27 / 0.12);
-  --color-link: var(--color-accent-text);
-  --color-signal: var(--c-orange);
-  --color-on-signal: var(--color-on-accent);
+  /*
+   * Papéis legados. Os módulos ainda os leem; saem junto com o trabalho de cada tela
+   * (Shell na V2, páginas na V3). Não use em código novo.
+   */
+  --color-accent-wash: var(--c-surface-2);
+  --color-hero: var(--c-surface);
+  --color-on-hero: var(--c-ink);
+  --color-hero-hover: var(--c-surface-2);
+  --color-cta: var(--c-orange);
+  --color-on-cta: var(--c-on-orange);
+  --color-cta-hover: var(--c-orange-press);
+  --color-on-person: var(--c-on-blue);
 }
 
 @media (min-width: 48rem) {
   :root {
+    --text-2xl: 2.125rem;
+    --text-day: 6.5rem;
     --text-date: 4.5rem;
   }
 }

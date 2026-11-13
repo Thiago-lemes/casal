@@ -7,7 +7,11 @@
     "main": "Main navigation",
     "tasks": "Tasks",
     "goals": "Goals",
-    "finance": "Finances"
+    "finance": "Finances",
+    "reminders": "Reminders",
+    "shopping": "Shopping",
+    "notes": "Notes",
+    "newReminder": "New reminder"
   },
   "routineSoon": "Coming soon",
   "actions": {
@@ -21,9 +25,6 @@
     "themeSystem": "System",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "palette": "Color",
-    "paletteBlue": "Blue",
-    "paletteOrange": "Orange",
     "language": "Language",
     "signOut": "Sign out"
   },
@@ -135,5 +136,13 @@
         "hint": "A block for both, both of you edit."
       }
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "none": "Notifications, nothing new",
+    "badge_one": "Notifications, {{count}} new",
+    "badge_other": "Notifications, {{count}} new",
+    "live_one": "{{count}} new notification",
+    "live_other": "{{count}} new notifications"
   }
 }

@@ -2,15 +2,35 @@
   display: inline-grid;
   place-items: center;
   flex: none; /* nunca encolhe em um contêiner flex */
-  width: var(--avatar-size, var(--tap));
-  height: var(--avatar-size, var(--tap));
+  width: var(--avatar-size, 2.125rem); /* 34 */
+  height: var(--avatar-size, 2.125rem);
   aspect-ratio: 1;
   border-radius: var(--radius-pill);
-  background: var(--avatar-bg, var(--color-accent));
-  color: var(--avatar-fg, var(--color-on-accent));
-  font-family: var(--font-text); /* a condensada deixava a inicial estreita e o avatar parecendo achatado */
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   line-height: 1;
   user-select: none;
+}
+
+/* quem usa o app */
+.me {
+  background: var(--avatar-bg, var(--color-person-a));
+  color: var(--avatar-fg, var(--color-on-person-a));
+}
+
+/* o parceiro */
+.partner {
+  background: var(--avatar-bg, var(--color-person-b));
+  color: var(--avatar-fg, var(--color-on-person-b));
+}
+
+.pair {
+  display: inline-flex;
+  align-items: center;
+}
+
+.second {
+  margin-left: -0.5rem;
+  box-shadow: 0 0 0 2px var(--avatar-ring, var(--color-bg));
 }

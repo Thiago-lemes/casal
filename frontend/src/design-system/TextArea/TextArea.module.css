@@ -1,18 +1,20 @@
 .field {
   display: grid;
-  gap: var(--space-1);
+  gap: 0.375rem;
 }
 
 .label {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: 600;
+  color: var(--color-text-soft);
 }
 
 .input {
-  padding: var(--space-3);
-  background: var(--color-surface);
-  border: 2px solid var(--color-line);
-  border-radius: var(--radius-m);
+  padding: var(--space-3) var(--space-4);
+  background: var(--field-bg, var(--color-surface));
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-field);
+  font-size: var(--text-md);
   resize: vertical;
   transition: border-color var(--dur-fast) var(--ease-out);
 }
@@ -22,7 +24,7 @@
 }
 
 .input:focus-visible {
-  border-color: var(--color-accent);
+  border-color: var(--color-focus);
   outline-offset: 0;
 }
 

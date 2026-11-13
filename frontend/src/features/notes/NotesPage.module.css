@@ -72,6 +72,19 @@
   gap: var(--space-3);
 }
 
+/* desktop com nota aberta: a nota à esquerda, a grade à direita */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.open {
+  position: sticky;
+  top: var(--space-4);
+}
+
 @media (min-width: 48rem) {
   .page {
     padding: var(--space-5);

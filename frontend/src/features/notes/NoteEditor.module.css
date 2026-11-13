@@ -23,10 +23,9 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1);
 }
 
-.item input[type='checkbox'],
 .check input {
   width: 1.25rem;
   height: 1.25rem;
@@ -87,4 +86,30 @@
 
 .delete {
   margin-right: auto;
+}
+
+/* nota aberta ao lado da grade (desktop) */
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+}
+
+.panelTitle {
+  color: var(--color-text-soft);
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.form[data-inline] .titleField input {
+  min-height: 3.5rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }

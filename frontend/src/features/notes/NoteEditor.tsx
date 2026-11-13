@@ -1,8 +1,8 @@
 import { Plus, X } from 'lucide-react'
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, ChoiceGroup, Dialog, DialogClose, TextArea, TextField } from '@/design-system'
+import { Button, Check, ChoiceGroup, Dialog, DialogClose, TextArea, TextField } from '@/design-system'
 import { ApiError } from '@/shared/api/client'
 import { errorMessage } from '@/shared/api/errorMessage'
 import { VisibilityPicker } from '@/shared/ui/VisibilityPicker'
@@ -26,12 +26,14 @@ type Props = {
   onDelete?: () => void
   /** busca a versão atual da anotação, depois de um conflito */
   onLoadCurrent?: () => Promise<Note>
+  /** no desktop a nota abre ao lado da grade, num tile, em vez de numa folha */
+  inline?: boolean
 }
 
 const MAX_BODY = 20000
 
 /** Diálogo de criar, editar e ler uma anotação (texto ou lista). Monte com `key` para reiniciar o rascunho. */
-export function NoteEditor({ open, onOpenChange, note, isOwner, readOnly, pending, error, onSave, onDelete, onLoadCurrent }: Props) {
+export function NoteEditor({ open, onOpenChange, note, isOwner, readOnly, pending, error, onSave, onDelete, onLoadCurrent, inline }: Props) {
   const { t } = useTranslation('notes')
   const { t: tc } = useTranslation('common')
 
@@ -92,9 +94,10 @@ export function NoteEditor({ open, onOpenChange, note, isOwner, readOnly, pendin
   const heading = note ? (readOnly ? t('editor.read') : t('editor.edit')) : t('editor.new')
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={heading}>
-      <form className={styles.form} onSubmit={submit}>
+    <Shell inline={inline} open={open} onOpenChange={onOpenChange} title={heading}>
+      <form className={styles.form} onSubmit={submit} data-inline={inline || undefined}>
         <TextField
+          className={styles.titleField}
           label={t('editor.title')}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -122,12 +125,11 @@ export function NoteEditor({ open, onOpenChange, note, isOwner, readOnly, pendin
             <legend className={styles.legend}>{t('editor.items')}</legend>
             {items.map((it, i) => (
               <div key={i} className={styles.item}>
-                <input
-                  type="checkbox"
+                <Check
                   checked={it.done}
                   disabled={readOnly}
-                  onChange={(e) => setItem(i, { done: e.target.checked })}
-                  aria-label={t('editor.itemDone', { n: i + 1 })}
+                  onCheckedChange={(done) => setItem(i, { done })}
+                  label={t('editor.itemDone', { n: i + 1 })}
                 />
                 <input
                   className={styles.itemText}
@@ -192,9 +194,15 @@ export function NoteEditor({ open, onOpenChange, note, isOwner, readOnly, pendin
               {confirmDelete ? t('editor.confirmDelete') : t('editor.delete')}
             </Button>
           )}
-          <DialogClose asChild>
-            <Button variant="quiet">{readOnly ? tc('actions.close') : tc('actions.cancel')}</Button>
-          </DialogClose>
+          {inline ? (
+            <Button variant="quiet" onClick={() => onOpenChange(false)}>
+              {readOnly ? tc('actions.close') : tc('actions.cancel')}
+            </Button>
+          ) : (
+            <DialogClose asChild>
+              <Button variant="quiet">{readOnly ? tc('actions.close') : tc('actions.cancel')}</Button>
+            </DialogClose>
+          )}
           {!readOnly && (
             <Button type="submit" variant="primary" loading={pending} disabled={empty}>
               {t('editor.save')}
@@ -202,6 +210,23 @@ export function NoteEditor({ open, onOpenChange, note, isOwner, readOnly, pendin
           )}
         </div>
       </form>
-    </Dialog>
+    </Shell>
+  )
+}
+
+/** Folha (celular) ou tile ao lado da grade (desktop): o mesmo formulário nos dois. */
+function Shell({ inline, open, onOpenChange, title, children }: { inline?: boolean; open: boolean; onOpenChange: (o: boolean) => void; title: string; children: ReactNode }) {
+  if (!inline) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange} title={title}>
+        {children}
+      </Dialog>
+    )
+  }
+  return (
+    <section className={styles.panel} aria-label={title}>
+      <h2 className={styles.panelTitle}>{title}</h2>
+      {children}
+    </section>
   )
 }

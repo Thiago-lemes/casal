@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, EmptyState, Skeleton, TextField } from '@/design-system'
 import { errorMessage } from '@/shared/api/errorMessage'
+import { useMediaQuery } from '@/shared/lib/useMediaQuery'
 import { notesApi } from './api'
 import type { Note, NoteInput } from './api'
 import { useNoteActions, useNotes } from './hooks'
@@ -14,6 +15,7 @@ import styles from './NotesPage.module.css'
 export function NotesPage({ me }: { me: { id: string } }) {
   const { t } = useTranslation('notes')
   const { t: tc } = useTranslation('common')
+  const wide = useMediaQuery('(min-width: 62rem)')
   const notes = useNotes()
   const actions = useNoteActions()
   const [query, setQuery] = useState('')
@@ -52,6 +54,23 @@ export function NotesPage({ me }: { me: { id: string } }) {
     }
   }
 
+  const editor = editing !== null && (
+    <NoteEditor
+      key={note?.id ?? 'new'}
+      open
+      inline={wide}
+      onOpenChange={(o) => !o && close()}
+      note={note}
+      isOwner={!note || noteCan(note, me.id).changeVisibility}
+      readOnly={!!note && !noteCan(note, me.id).edit}
+      pending={actions.create.isPending || actions.update.isPending}
+      error={note ? actions.update.error : actions.create.error}
+      onSave={save}
+      onDelete={note ? () => actions.remove.mutate(note.id, { onSuccess: close }) : undefined}
+      onLoadCurrent={note ? () => notesApi.get(note.id) : undefined}
+    />
+  )
+
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
@@ -87,6 +106,8 @@ export function NotesPage({ me }: { me: { id: string } }) {
         </p>
       )}
 
+      <div className={wide && editor ? styles.split : undefined}>
+        {wide && editor && <div className={styles.open}>{editor}</div>}
       <div aria-live="polite">
         {notes.isPending && (
           <div className={styles.skeletons}>
@@ -153,22 +174,9 @@ export function NotesPage({ me }: { me: { id: string } }) {
           </ul>
         )}
       </div>
+      </div>
 
-      {editing !== null && (
-        <NoteEditor
-          key={note?.id ?? 'new'}
-          open
-          onOpenChange={(o) => !o && close()}
-          note={note}
-          isOwner={!note || noteCan(note, me.id).changeVisibility}
-          readOnly={!!note && !noteCan(note, me.id).edit}
-          pending={actions.create.isPending || actions.update.isPending}
-          error={note ? actions.update.error : actions.create.error}
-          onSave={save}
-          onDelete={note ? () => actions.remove.mutate(note.id, { onSuccess: close }) : undefined}
-          onLoadCurrent={note ? () => notesApi.get(note.id) : undefined}
-        />
-      )}
+      {!wide && editor}
     </div>
   )
 }

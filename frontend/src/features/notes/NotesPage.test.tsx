@@ -96,4 +96,20 @@ describe('NotesPage', () => {
     expect(within(card).getByRole('button', { name: /Fixar/ })).toBeDisabled()
     expect(within(card).getByText('de Bia')).toBeInTheDocument()
   })
+
+  it('no desktop a nota abre ao lado da grade (sem diálogo) e Cancelar fecha', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: true, media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    try {
+      server([note('Viagem', {})])
+      renderPage()
+      await userEvent.click(await screen.findByRole('button', { name: 'Viagem' }))
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      const panel = screen.getByRole('region', { name: 'Editar anotação' })
+      expect(within(panel).getByLabelText('Título')).toHaveValue('Viagem')
+      await userEvent.click(within(panel).getByRole('button', { name: 'Cancelar' }))
+      expect(screen.queryByRole('region', { name: 'Editar anotação' })).not.toBeInTheDocument()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })

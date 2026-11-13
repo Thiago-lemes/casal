@@ -7,12 +7,17 @@
   "tabs": {
     "label": "Situação dos lembretes",
     "pending": "Pendentes",
+    "sent": "Enviados",
     "resolved": "Resolvidos"
   },
   "empty": {
     "pending": {
       "title": "Nenhum lembrete pendente",
       "body": "Deixe um recado para você ou para a outra pessoa. Ele chega como aviso no horário marcado."
+    },
+    "sent": {
+      "title": "Nenhum lembrete enviado e aberto",
+      "body": "Aqui ficam os avisos que já chegaram e ainda esperam ser resolvidos."
     },
     "resolved": {
       "title": "Nada resolvido ainda",

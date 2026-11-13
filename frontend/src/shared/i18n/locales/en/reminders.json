@@ -7,12 +7,17 @@
   "tabs": {
     "label": "Reminder status",
     "pending": "Pending",
+    "sent": "Sent",
     "resolved": "Resolved"
   },
   "empty": {
     "pending": {
       "title": "No pending reminders",
       "body": "Leave a note for yourself or your partner. It arrives as a notification at the set time."
+    },
+    "sent": {
+      "title": "No sent reminders waiting",
+      "body": "Reminders that already went out and still wait to be resolved show up here."
     },
     "resolved": {
       "title": "Nothing resolved yet",

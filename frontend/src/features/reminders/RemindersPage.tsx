@@ -11,8 +11,8 @@ import { ReminderLabel } from './ReminderLabel'
 import { ReminderList } from './ReminderList'
 import styles from './RemindersPage.module.css'
 
-type Tab = 'pending' | 'resolved'
-const TABS: Tab[] = ['pending', 'resolved']
+type Tab = 'pending' | 'sent' | 'resolved'
+const TABS: Tab[] = ['pending', 'sent', 'resolved']
 
 type Props = {
   me: { id: string; timezone: string }
@@ -40,7 +40,10 @@ export function RemindersPage({ me, partner }: Props) {
         .sort((a, b) => (b.resolved_at ?? '').localeCompare(a.resolved_at ?? '')),
     [all],
   )
-  const shown = tab === 'pending' ? pending : resolved
+  // Enviados: o aviso já chegou e ainda falta resolver
+  const sent = useMemo(() => pending.filter((r) => r.status === 'sent'), [pending])
+  const open = tab === 'sent' ? sent : pending
+  const shown = tab === 'resolved' ? resolved : open
 
   // Atrasado, Hoje, Amanhã e Depois, pelo dia no fuso da pessoa
   const dayKey = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: me.timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
@@ -54,14 +57,14 @@ export function RemindersPage({ me, partner }: Props) {
       { key: 'tomorrow', items: [] },
       { key: 'later', items: [] },
     ]
-    for (const r of pending) {
+    for (const r of open) {
       const k = dayKey(new Date(r.remind_at))
       const i = new Date(r.remind_at) < now ? 0 : k === today ? 1 : k === tomorrow ? 2 : 3
       groups[i].items.push(r)
     }
     return groups.filter((g) => g.items.length > 0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pending, me.timezone])
+  }, [open, me.timezone])
 
   const day = (iso: string) =>
     new Intl.DateTimeFormat(i18n.language, { weekday: 'short', day: 'numeric', month: 'short', timeZone: me.timezone }).format(new Date(iso))
@@ -111,7 +114,7 @@ export function RemindersPage({ me, partner }: Props) {
             />
           )}
 
-          {tab === 'pending' &&
+          {tab !== 'resolved' &&
             sections.map((g) => (
               <section key={g.key} className={styles.section}>
                 <h2 className={styles.cap} data-late={g.key === 'late' || undefined}>

@@ -68,9 +68,19 @@
 }
 
 .cancel {
-  height: 2rem;
-  padding-inline: 0;
-  color: var(--color-accent-text);
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-soft);
+}
+
+.cancel:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
 }
 
 .actions {

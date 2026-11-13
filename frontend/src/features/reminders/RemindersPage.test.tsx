@@ -56,6 +56,20 @@ describe('RemindersPage', () => {
     expect(screen.queryByRole('button', { name: 'Dar baixa' })).not.toBeInTheDocument() // resolvidos são só leitura
   })
 
+  it('Enviados mostra só os avisos que já chegaram e ainda esperam resolução', async () => {
+    renderPage([reminder('Agendado', { status: 'scheduled' }), reminder('Chegou', { status: 'sent' })])
+    await screen.findByText('Agendado')
+    await userEvent.click(screen.getByRole('tab', { name: 'Enviados' }))
+    expect(screen.getByText('Chegou')).toBeInTheDocument()
+    expect(screen.queryByText('Agendado')).not.toBeInTheDocument()
+  })
+
+  it('quem criou o lembrete tem o botão de apagar (ícone com nome acessível)', async () => {
+    renderPage([reminder('Meu', {})])
+    await screen.findByText('Meu')
+    expect(screen.getByRole('button', { name: /Apagar/ })).toBeInTheDocument()
+  })
+
   it('a aba de resolvidos também tem estado vazio', async () => {
     renderPage([reminder('A', {})])
     await screen.findByText('A')

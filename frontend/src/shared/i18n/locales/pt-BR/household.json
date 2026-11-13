@@ -42,7 +42,7 @@
     "since": "No casal desde {{date}}"
   },
   "modules": {
-    "title": "Da casa",
+    "title": "Módulos do casal",
     "notes": {
       "name": "Anotações",
       "hint": "Receitas, listas e ideias, só suas ou do casal."
@@ -61,6 +61,45 @@
     "shopping": {
       "name": "Compras",
       "hint": "A lista única da casa, com modo mercado."
+    },
+    "meals": "Marmita",
+    "soon": "em breve",
+    "goals": {
+      "name": "Metas"
+    }
+  },
+  "title": "Casa",
+  "subtitle": "O casal, os atalhos e os módulos ligados",
+  "openProfile": "Abrir perfil",
+  "shortcuts": {
+    "shopping": {
+      "name": "Compras",
+      "hint_one": "item na lista",
+      "hint_other": "itens na lista"
+    },
+    "notes": {
+      "name": "Notas",
+      "hint_one": "nota",
+      "hint_other": "notas"
+    },
+    "reminders": {
+      "name": "Lembretes",
+      "hint_one": "pendente",
+      "hint_other": "pendentes"
+    },
+    "tasks": {
+      "name": "Tarefas",
+      "hint_one": "aberta",
+      "hint_other": "abertas"
+    },
+    "goals": {
+      "name": "Metas",
+      "hint_one": "em andamento",
+      "hint_other": "em andamento"
+    },
+    "finance": {
+      "name": "Finanças",
+      "hint": "Gastos, contas e acerto"
     }
   }
 }

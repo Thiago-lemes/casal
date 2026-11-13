@@ -32,6 +32,7 @@
     "title": "Appearance",
     "theme": "Theme",
     "reduceMotion": "Reduce motion",
-    "reduceMotionHint": "Nothing slides, grows or pulses; screens change at once."
+    "reduceMotionHint": "Nothing slides, grows or pulses; screens change at once.",
+    "themeHint": "Tap to switch: the colors cross over from one theme to the other."
   }
 }

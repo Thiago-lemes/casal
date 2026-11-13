@@ -1,24 +1,24 @@
-import { BellRing, Check, Copy, NotebookText, ShoppingCart } from 'lucide-react'
+import { BellRing, Check as CheckIcon, Copy, ListChecks, NotebookText, ShoppingCart, Target, Wallet } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Avatar, AvatarPair, Button, Card } from '@/design-system'
+import { AvatarPair, Button, ButtonLink, Card, Switch, Tag } from '@/design-system'
 import { useMe } from '@/features/auth/hooks'
+import { useNotes } from '@/features/notes/hooks'
+import { isPending } from '@/features/reminders/api'
+import { useReminders } from '@/features/reminders/hooks'
+import { useShopping } from '@/features/shopping/hooks'
+import { useGoals } from '@/features/goals/hooks'
+import { useTasks } from '@/features/tasks/hooks'
 import { errorMessage } from '@/shared/api/errorMessage'
-import { GoalsHomeCard } from '@/features/goals/HomeCard'
 import { useModuleEnabled, useSetModule } from '@/shared/modules/hooks'
 import { useCreateInvite, useHousehold } from './hooks'
 import styles from './HomePage.module.css'
 
-/** Os módulos da casa; cada um é uma página própria. Os opcionais só entram aqui quando o casal os ativa. */
-const MODULES: { to: string; key: string; icon: LucideIcon }[] = [
-  { to: '/shopping', key: 'shopping', icon: ShoppingCart },
-  { to: '/reminders', key: 'reminders', icon: BellRing },
-  { to: '/notes', key: 'notes', icon: NotebookText },
-]
+type Shortcut = { to: string; key: string; icon: LucideIcon; value?: number }
 
-/** "Casa": quem faz parte do casal e o convite para a segunda pessoa. */
+/** "Casa": o casal, os módulos ligados e os atalhos para cada parte do app. */
 export function HomePage() {
   const { t, i18n } = useTranslation('household')
   const { t: tc } = useTranslation('common')
@@ -27,10 +27,26 @@ export function HomePage() {
   const invite = useCreateInvite()
   const finance = useModuleEnabled('finance', Boolean(household))
   const setFinance = useSetModule('finance')
+  const goalsMod = useModuleEnabled('goals', Boolean(household))
+  const setGoals = useSetModule('goals')
+  const shopping = useShopping()
+  const notes = useNotes()
+  const reminders = useReminders(Boolean(household))
+  const openTasks = useTasks('open', Boolean(household))
+  const goals = useGoals({ status: 'active' }, Boolean(household) && goalsMod.on)
   const [copied, setCopied] = useState(false)
 
   if (!me || !household) return null
   const partner = household.members.find((m) => m.id !== me.id)
+  const pendingReminders = (reminders.data ?? []).filter(isPending)
+  const shortcuts: Shortcut[] = [
+    { to: '/shopping', key: 'shopping', icon: ShoppingCart, value: (shopping.data ?? []).filter((i) => !i.bought_at).length },
+    { to: '/notes', key: 'notes', icon: NotebookText, value: notes.data?.length ?? 0 },
+    { to: '/reminders', key: 'reminders', icon: BellRing, value: pendingReminders.length },
+    { to: '/tasks', key: 'tasks', icon: ListChecks, value: openTasks.data?.length ?? 0 },
+    ...(goalsMod.on ? [{ to: '/goals', key: 'goals', icon: Target, value: goals.data?.length ?? 0 } as Shortcut] : []),
+    { to: '/finance', key: 'finance', icon: Wallet },
+  ]
 
   async function copy(token: string) {
     try {
@@ -48,66 +64,53 @@ export function HomePage() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.hero}>
-        <AvatarPair me={me.name} partner={partner?.name} className={styles.pair} />
-        <h1 className={styles.title}>{household.members.map((m) => m.name).join(' & ')}</h1>
-        <p className={styles.status}>{partner ? t('status.complete') : t('status.waiting')}</p>
+      <header className={styles.top}>
+        <h1 className={styles.title}>{t('title')}</h1>
+        <p className={styles.sub}>{t('subtitle')}</p>
       </header>
 
-      <Card title={t('modules.title')} className={styles.modules}>
-        <ul className={styles.moduleList}>
-          {MODULES.map(({ to, key, icon: Icon }) => (
-            <li key={key}>
-              <Link to={to} className={styles.module}>
-                <Icon size={22} aria-hidden="true" />
-                <span>
-                  <span className={styles.moduleName}>{t(`modules.${key}.name`)}</span>
-                  <span className={styles.moduleHint}>{t(`modules.${key}.hint`)}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <GoalsHomeCard />
-        {/* módulo opcional desligado: um convite, nunca um erro; dá para desligar sem perder nada */}
-        {finance.isSuccess && !finance.on && (
-          <div className={styles.optional}>
-            <p className={styles.moduleName}>{t('modules.finance.offTitle')}</p>
-            <p className={styles.moduleHint}>{t('modules.finance.offHint')}</p>
-            <Button loading={setFinance.isPending} onClick={() => setFinance.mutate(true)}>
-              {t('modules.finance.enable')}
-            </Button>
-            {setFinance.error != null && (
-              <p className={styles.error} role="alert">
-                {errorMessage(tc, setFinance.error)}
-              </p>
-            )}
+      <div className={styles.row}>
+        <section className={`${styles.tile} ${styles.couple}`}>
+          <AvatarPair me={me.name} partner={partner?.name} className={styles.pair} />
+          <div className={styles.coupleText}>
+            <p className={styles.names}>{household.members.map((m) => m.name).join(' & ')}</p>
+            <p className={styles.status}>{partner ? t('status.complete') : t('status.waiting')}</p>
           </div>
-        )}
-      </Card>
+          <ButtonLink href="/profile">{t('openProfile')}</ButtonLink>
+        </section>
 
-      <Card title={t('members.title')} className={styles.members}>
-        <ul className={styles.memberList}>
-          {household.members.map((m) => {
-            const mine = m.id === me.id
-            return (
-              <li key={m.id} className={styles.member} data-mine={mine || undefined}>
-                <Avatar name={m.name} tone={mine ? 'me' : 'partner'} className={styles.avatar} />
-                <div>
-                  <p className={styles.memberName}>{mine ? t('members.you', { name: m.name }) : m.name}</p>
-                  <p className={styles.memberSince}>
-                    {t('members.since', {
-                      date: new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' }).format(
-                        new Date(m.joined_at),
-                      ),
-                    })}
-                  </p>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      </Card>
+        <section className={`${styles.tile} ${styles.modules}`}>
+          <p className={styles.cap}>{t('modules.title')}</p>
+          <div className={styles.line}>
+            <span className={styles.lineName}>{t('modules.finance.name')}</span>
+            <Switch checked={finance.on} disabled={setFinance.isPending} label={t('modules.finance.name')} onCheckedChange={(on) => setFinance.mutate(on)} />
+          </div>
+          <div className={styles.line}>
+            <span className={styles.lineName}>{t('modules.goals.name')}</span>
+            <Switch checked={goalsMod.on} disabled={setGoals.isPending} label={t('modules.goals.name')} onCheckedChange={(on) => setGoals.mutate(on)} />
+          </div>
+          <div className={styles.line}>
+            <span className={styles.lineName}>{t('modules.meals')}</span>
+            <Tag>{t('modules.soon')}</Tag>
+          </div>
+          {(setFinance.error != null || setGoals.error != null) && (
+            <p className={styles.error} role="alert">
+              {errorMessage(tc, setFinance.error ?? setGoals.error)}
+            </p>
+          )}
+        </section>
+      </div>
+
+      <div className={styles.shortcuts}>
+        {shortcuts.map(({ to, key, icon: Icon, value }) => (
+          <Link key={key} to={to} className={styles.shortcut}>
+            <Icon className={styles.shortcutIcon} aria-hidden="true" />
+            <span className={styles.shortcutName}>{t(`shortcuts.${key}.name`)}</span>
+            {value !== undefined && <span className={styles.shortcutValue}>{value}</span>}
+            <span className={styles.shortcutHint}>{t(`shortcuts.${key}.hint`, { count: value })}</span>
+          </Link>
+        ))}
+      </div>
 
       {!partner && (
         <Card title={t('invite.title')} className={styles.invite}>
@@ -122,7 +125,7 @@ export function HomePage() {
               <code className={styles.token}>{invite.data.token}</code>
               <p className={styles.expires}>{t('invite.expires', { date: expires })}</p>
               <Button onClick={() => void copy(invite.data.token)}>
-                {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+                {copied ? <CheckIcon size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
                 {copied ? t('invite.copied') : t('invite.copy')}
               </Button>
             </>

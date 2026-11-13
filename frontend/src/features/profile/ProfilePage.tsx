@@ -43,6 +43,7 @@ export function ProfilePage({ me, update, leave, exportHref, goalsExportHref, pr
 
   return (
     <div className={styles.page}>
+      <div className={styles.col}>
       <header className={styles.hero}>
         <Avatar name={me.name} className={styles.avatar} />
         <div>
@@ -74,6 +75,9 @@ export function ProfilePage({ me, update, leave, exportHref, goalsExportHref, pr
         </form>
       </Card>
 
+      </div>
+
+      <div className={styles.col}>
       {preferences}
 
       {update.error != null && (
@@ -97,6 +101,8 @@ export function ProfilePage({ me, update, leave, exportHref, goalsExportHref, pr
           </div>
         </Card>
       )}
+
+      </div>
 
       {leave && (
         <Dialog open={confirming} onOpenChange={setConfirming} title={t('leave.confirmTitle')}>

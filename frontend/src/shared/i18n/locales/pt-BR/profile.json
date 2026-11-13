@@ -32,6 +32,7 @@
     "title": "Aparência",
     "theme": "Tema",
     "reduceMotion": "Menos movimento",
-    "reduceMotionHint": "Nada desliza, cresce ou pulsa; as telas mudam de uma vez."
+    "reduceMotionHint": "Nada desliza, cresce ou pulsa; as telas mudam de uma vez.",
+    "themeHint": "Toque para trocar: as cores cruzam de um tema para o outro."
   }
 }

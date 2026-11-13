@@ -42,7 +42,7 @@
     "since": "In the couple since {{date}}"
   },
   "modules": {
-    "title": "Around the home",
+    "title": "Modules",
     "notes": {
       "name": "Notes",
       "hint": "Recipes, lists and ideas, only yours or the couple's."
@@ -61,6 +61,45 @@
     "shopping": {
       "name": "Shopping",
       "hint": "The home's single list, with a market mode."
+    },
+    "meals": "Meals",
+    "soon": "soon",
+    "goals": {
+      "name": "Goals"
+    }
+  },
+  "title": "Home",
+  "subtitle": "The two of you, shortcuts and the modules you turned on",
+  "openProfile": "Open profile",
+  "shortcuts": {
+    "shopping": {
+      "name": "Shopping",
+      "hint_one": "item on the list",
+      "hint_other": "items on the list"
+    },
+    "notes": {
+      "name": "Notes",
+      "hint_one": "note",
+      "hint_other": "notes"
+    },
+    "reminders": {
+      "name": "Reminders",
+      "hint_one": "pending",
+      "hint_other": "pending"
+    },
+    "tasks": {
+      "name": "Tasks",
+      "hint_one": "open",
+      "hint_other": "open"
+    },
+    "goals": {
+      "name": "Goals",
+      "hint_one": "in progress",
+      "hint_other": "in progress"
+    },
+    "finance": {
+      "name": "Finance",
+      "hint": "Spending, bills and settling up"
     }
   }
 }

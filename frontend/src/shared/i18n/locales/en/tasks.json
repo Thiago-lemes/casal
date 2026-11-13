@@ -83,5 +83,13 @@
       "monthly": "Repeats monthly"
     },
     "withRotation": "{{repeat}}, taking turns"
+  },
+  "board": {
+    "withYou": "With you",
+    "withPartner": "With {{name}}",
+    "shared": "Shared",
+    "declined": "Declined",
+    "doneWeek": "Done this week",
+    "empty": "Nothing here."
   }
 }

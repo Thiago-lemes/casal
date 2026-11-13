@@ -144,3 +144,166 @@
   --avatar-size: 3.25rem;
   --avatar-ring: var(--color-bg);
 }
+
+/* layout do protótipo: tile do casal, módulos e a grade de atalhos */
+.top {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sub {
+  color: var(--color-text-soft);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.row > * {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.couple {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  flex-grow: 2;
+  flex-basis: 26rem;
+}
+
+.pair {
+  --avatar-size: 4.5rem;
+  --avatar-ring: var(--color-card);
+  font-size: var(--text-xl);
+}
+
+.coupleText {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.names {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.tile {
+  padding: var(--space-4);
+  background: var(--color-card);
+  border-radius: var(--radius-l);
+}
+
+.modules {
+  padding-block: var(--space-3) var(--space-1);
+}
+
+.cap {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.line:first-of-type {
+  border-top: 0;
+}
+
+.lineName {
+  flex: 1;
+  font-weight: 600;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.shortcut {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--space-4);
+  background: var(--color-card);
+  border-radius: var(--radius-l);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.shortcutIcon {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 1.8;
+  margin-bottom: var(--space-2);
+}
+
+.shortcutName {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.shortcutValue {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.shortcutHint {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding: var(--space-3) var(--space-6) var(--space-6) var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .row {
+    gap: var(--space-4);
+  }
+
+  .tile,
+  .shortcut {
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+  }
+
+  .modules {
+    padding-block: var(--space-4) var(--space-2);
+  }
+
+  .shortcuts {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .shortcutValue {
+    font-size: 2.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

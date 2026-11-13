@@ -83,5 +83,13 @@
       "monthly": "Repete todo mês"
     },
     "withRotation": "{{repeat}}, com rodízio"
+  },
+  "board": {
+    "withYou": "Com você",
+    "withPartner": "Com {{name}}",
+    "shared": "Do casal",
+    "declined": "Recusada",
+    "doneWeek": "Feitas nesta semana",
+    "empty": "Nada por aqui."
   }
 }

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, EmptyState, Skeleton, Tabs } from '@/design-system'
+import { Avatar } from '@/design-system'
 import { ApiError } from '@/shared/api/client'
 import { errorMessage } from '@/shared/api/errorMessage'
+import { useMediaQuery } from '@/shared/lib/useMediaQuery'
 import type { ListStatus, Task } from './api'
 import { DeclineDialog } from './DeclineDialog'
 import { useTaskActions, useTasks } from './hooks'
@@ -28,8 +30,11 @@ export function TasksPage({ me, people }: { me: Me; people: Person[] }) {
   const [notice, setNotice] = useState<string>()
 
   const partner = people.find((p) => p.id !== me.id)
+  const desktop = useMediaQuery('(min-width: 48rem)')
   const open = useTasks('open')
-  const list = useTasks(tab, tab !== 'open')
+  const declined = useTasks('declined', desktop)
+  const done = useTasks('done', desktop)
+  const list = useTasks(tab, tab !== 'open' && !desktop)
   const current = tab === 'open' ? open : list
 
   const tasks = !current.data ? [] : tab === 'open' ? sortOpen(current.data) : tab === 'done' ? sortDone(current.data) : current.data
@@ -54,6 +59,38 @@ export function TasksPage({ me, people }: { me: Me; people: Person[] }) {
 
   const openCount = open.data?.length ?? 0
 
+  const row = (task: Task) => (
+    <TaskRow
+      key={task.id}
+      task={task}
+      me={me}
+      people={people}
+      onComplete={() => act(actions.complete.mutate, task.id)}
+      onDecline={() => setDeclining(task)}
+      onAssume={() => assign(task, 'me')}
+      onReassign={() => setReassigning(task)}
+      onCancel={() => act(actions.cancel.mutate, task.id)}
+    />
+  )
+
+  // desktop: três colunas (com você, com o parceiro, e o resto), como no protótipo
+  const openSorted = sortOpen(open.data ?? [])
+  const mine = openSorted.filter((x) => x.assignee_id === me.id)
+  const theirs = openSorted.filter((x) => partner && x.assignee_id === partner.id)
+  const shared = openSorted.filter((x) => x.assignee_id === null)
+  const weekAgo = Date.now() - 7 * 24 * 3600_000
+  const doneWeek = sortDone(done.data ?? []).filter((x) => x.completed_at && new Date(x.completed_at).getTime() >= weekAgo)
+  const column = (title: string, tone: 'me' | 'partner' | undefined, name: string | undefined, items: Task[]) => (
+    <section className={styles.tile}>
+      <div className={styles.tileHead}>
+        {tone && <Avatar name={name} tone={tone} />}
+        <h2 className={styles.tileTitle}>{title}</h2>
+        <span className={styles.tileCount}>{items.length}</span>
+      </div>
+      {items.length === 0 ? <p className={styles.tileEmpty}>{t('board.empty')}</p> : <ul>{items.map(row)}</ul>}
+    </section>
+  )
+
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
@@ -66,6 +103,47 @@ export function TasksPage({ me, people }: { me: Me; people: Person[] }) {
         </Button>
       </header>
 
+      {desktop ? (
+        <div className={styles.board} aria-live="polite">
+          {notice && (
+            <p className={styles.notice} role="alert">
+              {notice}
+            </p>
+          )}
+          {open.isPending && (
+            <div className={styles.skeletons}>
+              <Skeleton />
+              <Skeleton />
+            </div>
+          )}
+          {open.isError && (
+            <EmptyState
+              title={t('loadError')}
+              body={errorMessage(tc, open.error)}
+              action={<Button onClick={() => void open.refetch()}>{tc('actions.tryAgain')}</Button>}
+            />
+          )}
+          {open.isSuccess && (
+            <>
+              {column(t('board.withYou'), 'me', me.name, mine)}
+              {partner ? column(t('board.withPartner', { name: partner.name }), 'partner', partner.name, theirs) : null}
+              <div className={styles.side}>
+                {(declined.data?.length ?? 0) > 0 && (
+                  <section className={styles.tile}>
+                    <p className={styles.cap}>{t('board.declined')}</p>
+                    <ul>{declined.data!.map(row)}</ul>
+                  </section>
+                )}
+                {shared.length > 0 && column(t('board.shared'), undefined, undefined, shared)}
+                <section className={styles.tile}>
+                  <p className={styles.cap}>{t('board.doneWeek')}</p>
+                  {doneWeek.length === 0 ? <p className={styles.tileEmpty}>{t('board.empty')}</p> : <ul>{doneWeek.map(row)}</ul>}
+                </section>
+              </div>
+            </>
+          )}
+        </div>
+      ) : (
       <Tabs
         label={t('tabs.label')}
         value={tab}
@@ -130,6 +208,7 @@ export function TasksPage({ me, people }: { me: Me; people: Person[] }) {
           )}
         </div>
       </Tabs>
+      )}
 
       <TaskComposer open={composing} onOpenChange={setComposing} me={me} partner={partner} actions={actions} />
 

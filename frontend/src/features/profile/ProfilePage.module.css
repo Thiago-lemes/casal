@@ -69,3 +69,19 @@
   }
 
 }
+
+.col {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    align-items: start;
+    padding: var(--space-3) var(--space-6) var(--space-6) var(--space-4);
+  }
+}

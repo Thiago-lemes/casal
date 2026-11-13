@@ -143,6 +143,20 @@
     "badge_one": "Notifications, {{count}} new",
     "badge_other": "Notifications, {{count}} new",
     "live_one": "{{count}} new notification",
-    "live_other": "{{count}} new notifications"
+    "live_other": "{{count}} new notifications",
+    "markAll": "Mark all as read",
+    "empty": "Nothing new here.",
+    "emptyHint": "When something needs your attention, it shows up here.",
+    "unread": "Unread",
+    "kind": {
+      "reminderFromPartner": "{{name}} asked: {{title}}",
+      "reminderOverdue": "Overdue: {{title}}",
+      "taskAssigned": "{{name}} assigned to you: {{title}}",
+      "taskDeclined": "{{name}} declined: {{title}}",
+      "billDueToday": "{{title}} is due today",
+      "billDueTomorrow": "{{title}} is due tomorrow",
+      "billLate": "{{title}} is past due",
+      "goalMarked": "{{name}} checked: {{title}}"
+    }
   }
 }

@@ -143,6 +143,20 @@
     "badge_one": "Avisos, {{count}} novo",
     "badge_other": "Avisos, {{count}} novos",
     "live_one": "{{count}} aviso novo",
-    "live_other": "{{count}} avisos novos"
+    "live_other": "{{count}} avisos novos",
+    "markAll": "Marcar todos como lidos",
+    "empty": "Nada novo por aqui.",
+    "emptyHint": "Quando algo pedir a sua atenção, aparece aqui.",
+    "unread": "Não lido",
+    "kind": {
+      "reminderFromPartner": "{{name}} pediu: {{title}}",
+      "reminderOverdue": "Atrasado: {{title}}",
+      "taskAssigned": "{{name}} atribuiu a você: {{title}}",
+      "taskDeclined": "{{name}} recusou: {{title}}",
+      "billDueToday": "{{title}} vence hoje",
+      "billDueTomorrow": "{{title}} vence amanhã",
+      "billLate": "{{title}} venceu",
+      "goalMarked": "{{name}} marcou: {{title}}"
+    }
   }
 }

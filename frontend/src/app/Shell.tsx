@@ -12,7 +12,8 @@ import { APP_NAME } from '@/shared/config'
 import { NotificationBell } from './NotificationBell'
 import styles from './Shell.module.css'
 import { UserMenu } from './UserMenu'
-import { useBellCount } from './useBellCount'
+import { NotificationPanel } from './notifications/NotificationPanel'
+import { useNotifications } from './notifications/useNotifications'
 
 type Item = {
   to: string
@@ -44,7 +45,8 @@ export function Shell() {
   const me = useMe().data
   const household = useHousehold().data
   const actions = useReminderActions()
-  const bell = useBellCount()
+  const notices = useNotifications()
+  const [bellOpen, setBellOpen] = useState(false)
   const [composing, setComposing] = useState(false)
   const nav = items.filter((i) => household || !i.needsHousehold)
   const partner = household?.members.find((m) => m.id !== me?.id)
@@ -89,7 +91,7 @@ export function Shell() {
         <header className={styles.top}>
           <Logo className={styles.brandMobile} title={APP_NAME} />
           <div className={styles.actions}>
-            <NotificationBell count={bell} />
+            <NotificationBell count={notices.unread} open={bellOpen} onClick={() => setBellOpen(true)} />
             <UserMenu />
           </div>
         </header>
@@ -97,6 +99,15 @@ export function Shell() {
           <Outlet />
         </main>
       </div>
+
+      <NotificationPanel
+        open={bellOpen}
+        onOpenChange={setBellOpen}
+        items={notices.items}
+        loading={notices.loading}
+        onRead={notices.markRead}
+        onReadAll={notices.markAll}
+      />
 
       {canCompose && me && (
         <Composer

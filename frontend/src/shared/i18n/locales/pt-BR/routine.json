@@ -28,11 +28,18 @@
     "now": "Agora, {{time}}"
   },
   "free": {
+    "together": "Livres juntos",
     "min": "Pelo menos",
     "none": {
       "title": "Sem horário livre em comum",
       "body": "Não há uma janela de {{min}} ou mais em que os dois estejam livres neste dia."
     }
+  },
+  "nextFree": {
+    "title": "Próximo tempo livre a dois",
+    "length": "{{length}} livres",
+    "none": "Nenhum horário livre a dois hoje.",
+    "action": "Bloco"
   },
   "now": {
     "title": "Quem está onde agora",

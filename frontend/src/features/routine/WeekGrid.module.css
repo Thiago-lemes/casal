@@ -116,3 +116,22 @@
   border-radius: 50%;
   background: var(--color-text);
 }
+
+/* horário livre dos dois: tracejado atrás dos blocos */
+.together {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border: 1.5px dashed var(--color-text-soft);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -28,11 +28,18 @@
     "now": "Now, {{time}}"
   },
   "free": {
+    "together": "Free together",
     "min": "At least",
     "none": {
       "title": "No shared free time",
       "body": "There is no window of {{min}} or more when you are both free on this day."
     }
+  },
+  "nextFree": {
+    "title": "Next free time together",
+    "length": "{{length}} free",
+    "none": "No shared free time left today.",
+    "action": "Block"
   },
   "now": {
     "title": "Who is where now",

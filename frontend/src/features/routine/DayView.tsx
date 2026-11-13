@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { CATEGORY_ICONS } from './categories'
-import { clock, formatClock } from './dates'
+import { clock, formatClock, minutesOfDay } from './dates'
 import { placeDay, visibleRange } from './layout'
-import type { Occurrence } from './api'
+import type { FreeWindow, Occurrence } from './api'
 import type { Me, Person } from './types'
 import { toneOf } from './types'
 import styles from './DayView.module.css'
@@ -12,13 +12,15 @@ type Props = {
   occurrences: Occurrence[]
   me: Me
   partner?: Person
+  /** janelas em que os dois estão livres (só com parceiro) */
+  free?: FreeWindow[]
   onSelect: (occ: Occurrence) => void
 }
 
 const PX_PER_HOUR = 56
 
 /** O dia em colunas: a sua e a da outra pessoa, lado a lado, na mesma escala de horas. */
-export function DayView({ day, occurrences, me, partner, onSelect }: Props) {
+export function DayView({ day, occurrences, me, partner, free = [], onSelect }: Props) {
   const { t, i18n } = useTranslation('routine')
 
   const columns = [
@@ -51,6 +53,24 @@ export function DayView({ day, occurrences, me, partner, onSelect }: Props) {
             </span>
           ))}
         </div>
+
+        {partner &&
+          free.map((w) => {
+            const from = Math.max(minutesOfDay(w.start_at, me.timezone), range.from)
+            const to = Math.min(minutesOfDay(w.end_at, me.timezone) || 1440, range.to)
+            if (to <= from) return null
+            const label = `${formatClock(w.start_at, i18n.language, me.timezone)} – ${formatClock(w.end_at, i18n.language, me.timezone)}`
+            return (
+              <p
+                key={w.start_at}
+                className={styles.together}
+                style={{ top: ((from - range.from) / 60) * PX_PER_HOUR, height: ((to - from) / 60) * PX_PER_HOUR }}
+              >
+                <span>{t('free.together')}</span>
+                <span className={styles.togetherTime}>{label}</span>
+              </p>
+            )
+          })}
 
         {columns.map((c, ci) => (
           <ol key={c.tone} className={styles.column} data-tone={c.tone}>

@@ -107,3 +107,27 @@
 .occ[data-busy] {
   color: var(--color-text);
 }
+
+/* horário livre dos dois: bloco tracejado atrás das colunas, sem capturar o toque */
+.together {
+  position: absolute;
+  left: 3rem;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0 var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  overflow: hidden;
+  border: 1.5px dashed var(--color-text-soft);
+  border-radius: var(--radius-s);
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.togetherTime {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}

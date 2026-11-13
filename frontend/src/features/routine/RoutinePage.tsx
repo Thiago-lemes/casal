@@ -10,7 +10,8 @@ import { addDays, dayKeyIn, formatDay, weekDays, weekStart } from './dates'
 import { DayView } from './DayView'
 import { FreeView } from './FreeView'
 import type { MinOption } from './FreeView'
-import { useBlocks, useFree, useNow, useOccurrences, useRoutineActions } from './hooks'
+import { useBlocks, useFree, useFreeWeek, useNow, useOccurrences, useRoutineActions } from './hooks'
+import { NextFreeCard } from './NextFreeCard'
 import { NowCard } from './NowCard'
 import { OccurrenceDialog } from './OccurrenceDialog'
 import type { Me, Person } from './types'
@@ -45,6 +46,11 @@ export function RoutinePage({ me, people }: { me: Me; people: Person[] }) {
   const to = view === 'week' ? addDays(weekStart(day), 6) : day
   const occurrences = useOccurrences(from, to)
   const free = useFree(day, min, view === 'free')
+  // "livres juntos": só faz sentido com o parceiro no casal
+  const together = !!partner
+  const dayFree = useFree(day, 60, together && view === 'day')
+  const weekFree = useFreeWeek(weekDays(day), 60, together && view === 'week')
+  const todayFree = useFree(today, 60, together)
 
   const step = view === 'week' ? 7 : 1
   const label =
@@ -131,7 +137,7 @@ export function RoutinePage({ me, people }: { me: Me; people: Person[] }) {
                     }
                   />
                 ) : (
-                  <DayView day={day} occurrences={occurrences.data ?? []} me={me} partner={partner} onSelect={(occ) => setSelected({ occ, day })} />
+                  <DayView day={day} occurrences={occurrences.data ?? []} me={me} partner={partner} free={together ? dayFree.data : undefined} onSelect={(occ) => setSelected({ occ, day })} />
                 )
               ) : (
                 <WeekView
@@ -140,6 +146,7 @@ export function RoutinePage({ me, people }: { me: Me; people: Person[] }) {
                   occurrences={occurrences.data ?? []}
                   me={me}
                   onSelect={(occ, d) => setSelected({ occ, day: d })}
+                  free={together ? weekFree : undefined}
                   onOpenDay={(d) => {
                     setDay(d)
                     setView('day')
@@ -152,6 +159,7 @@ export function RoutinePage({ me, people }: { me: Me; people: Person[] }) {
 
         <aside className={styles.aside}>
           <NowCard people={now.data} pending={now.isPending} meId={me.id} timezone={me.timezone} />
+          {together && <NextFreeCard windows={todayFree.data} pending={todayFree.isPending} timezone={me.timezone} now={new Date()} onCreate={() => setEditing('new')} />}
         </aside>
       </div>
 

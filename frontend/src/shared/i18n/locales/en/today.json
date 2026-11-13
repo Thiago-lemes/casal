@@ -36,6 +36,11 @@
     "overdue": "Overdue",
     "done": "Done today"
   },
+  "now": {
+    "you": "You now",
+    "partner": "{{name}} now",
+    "region": "Who is doing what now"
+  },
   "ring": {
     "label": "{{done}} of {{total}} reminders for today resolved",
     "clear": "Nothing set for today",

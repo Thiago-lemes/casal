@@ -134,6 +134,15 @@ describe('RoutinePage', () => {
     expect(within(dialog).queryByRole('button', { name: 'Não vou neste dia' })).not.toBeInTheDocument()
   })
 
+  it('o dia mostra o bloco tracejado "Livres juntos" e o tile do próximo tempo livre tem o atalho Bloco', async () => {
+    server({ blocks: [block({})], occurrences: [occ({})], free: [{ start_at: at(14), end_at: at(16) }] })
+    renderPage()
+    expect(await screen.findByText('Livres juntos')).toBeInTheDocument()
+    expect(screen.getByText('Próximo tempo livre a dois')).toBeInTheDocument()
+    await userEvent.click(await screen.findByRole('button', { name: 'Bloco' }))
+    expect(await screen.findByRole('dialog')).toBeInTheDocument()
+  })
+
   it('a aba de horários livres lista as janelas e o vazio explica', async () => {
     server({ blocks: [block({})], occurrences: [], free: [{ start_at: at(14), end_at: at(16, 30) }] })
     renderPage()

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { CATEGORY_ICONS } from './categories'
 import { formatClock, formatDay, weekDays } from './dates'
 import { minutesInDay } from './layout'
-import type { Occurrence } from './api'
+import type { FreeWindow, Occurrence } from './api'
 import type { Me } from './types'
 import { toneOf } from './types'
 import { useMediaQuery } from '@/shared/lib/useMediaQuery'
@@ -17,14 +17,15 @@ type Props = {
   me: Me
   onSelect: (occ: Occurrence, day: string) => void
   onOpenDay: (day: string) => void
+  free?: Record<string, FreeWindow[]>
 }
 
 /** A semana de segunda a domingo; no celular vira uma lista de dias, no desktop uma grade de sete colunas. */
-export function WeekView({ day, today, occurrences, me, onSelect, onOpenDay }: Props) {
+export function WeekView({ day, today, occurrences, me, onSelect, onOpenDay, free }: Props) {
   const { t, i18n } = useTranslation('routine')
   const desktop = useMediaQuery('(min-width: 64rem)')
 
-  if (desktop) return <WeekGrid day={day} today={today} occurrences={occurrences} me={me} onSelect={onSelect} onOpenDay={onOpenDay} />
+  if (desktop) return <WeekGrid day={day} today={today} occurrences={occurrences} me={me} onSelect={onSelect} onOpenDay={onOpenDay} free={free} />
 
   return (
     <ol className={styles.week}>

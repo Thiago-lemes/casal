@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { clock, dayKeyIn, formatClock, formatDay, minutesOfDay, weekDays } from './dates'
 import { placeDay } from './layout'
-import type { Occurrence } from './api'
+import type { FreeWindow, Occurrence } from './api'
 import type { Me } from './types'
 import { toneOf } from './types'
 import styles from './WeekGrid.module.css'
@@ -17,10 +17,12 @@ type Props = {
   me: Me
   onSelect: (occ: Occurrence, day: string) => void
   onOpenDay: (day: string) => void
+  /** janelas livres em comum por dia (só com parceiro) */
+  free?: Record<string, FreeWindow[]>
 }
 
 /** A semana por hora, sete colunas lado a lado (desktop): azul é você, laranja é o parceiro. */
-export function WeekGrid({ day, today, occurrences, me, onSelect, onOpenDay }: Props) {
+export function WeekGrid({ day, today, occurrences, me, onSelect, onOpenDay, free = {} }: Props) {
   const { t, i18n } = useTranslation('routine')
   const days = weekDays(day)
   const [now, setNow] = useState(() => new Date())
@@ -59,6 +61,18 @@ export function WeekGrid({ day, today, occurrences, me, onSelect, onOpenDay }: P
         </div>
         {placed.map(({ d, items }) => (
           <div key={d} className={styles.col} role="group" aria-label={formatDay(d, i18n.language)}>
+            {(free[d] ?? []).map((w) => {
+              const from = Math.max(minutesOfDay(w.start_at, me.timezone), startH * 60)
+              const to = Math.min(minutesOfDay(w.end_at, me.timezone) || 1440, endH * 60)
+              if (to <= from) return null
+              return (
+                <div key={w.start_at} className={styles.together} style={{ top: y(from), height: y(to) - y(from) }}>
+                  <span className={styles.srOnly}>
+                    {t('free.together')}: {formatClock(w.start_at, i18n.language, me.timezone)} – {formatClock(w.end_at, i18n.language, me.timezone)}
+                  </span>
+                </div>
+              )
+            })}
             {items.map((p) => {
               const o = p.occ
               return (

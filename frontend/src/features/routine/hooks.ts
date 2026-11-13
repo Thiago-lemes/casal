@@ -1,6 +1,6 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { routineApi } from './api'
-import type { BlockInput, ExceptionBody } from './api'
+import type { BlockInput, ExceptionBody, FreeWindow } from './api'
 
 export const routineKey = ['routine'] as const
 
@@ -20,6 +20,14 @@ export function useOccurrences(from: string, to: string) {
 /** Janelas em que os dois estão livres no dia. */
 export function useFree(date: string, min: number, enabled = true) {
   return useQuery({ queryKey: [...routineKey, 'free', date, min], queryFn: () => routineApi.free(date, min), enabled })
+}
+
+/** Janelas livres em comum de cada dia da semana (uma consulta por dia, a mesma do `useFree`). */
+export function useFreeWeek(days: string[], min: number, enabled = true) {
+  const results = useQueries({
+    queries: days.map((date) => ({ queryKey: [...routineKey, 'free', date, min], queryFn: () => routineApi.free(date, min), enabled })),
+  })
+  return Object.fromEntries(days.map((d, i) => [d, results[i].data ?? []])) as Record<string, FreeWindow[]>
 }
 
 /** Quem está onde agora; atualiza a cada minuto. */

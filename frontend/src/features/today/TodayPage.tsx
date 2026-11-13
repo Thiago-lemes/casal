@@ -18,6 +18,7 @@ import { busyDays, dayStats, weekSeries } from '@/features/reminders/stats'
 import { formatLongDate, formatTime } from '@/shared/lib/time'
 import { useModuleEnabled } from '@/shared/modules/hooks'
 import { TourSection } from './TourSection'
+import { NowPair } from './widgets/NowPair'
 import { TodayTasks } from './widgets/TodayTasks'
 import { MonthCalendar } from './widgets/MonthCalendar'
 import { WeekBars } from './widgets/WeekBars'
@@ -108,6 +109,8 @@ export function TodayPage() {
           </Card>
         )}
       </div>
+
+      {partner && <NowPair meId={me.id} partnerName={partner.name} timezone={me.timezone} />}
 
       {/* celular: dois números rápidos; no desktop os mesmos dados moram nos tiles abaixo */}
       <div className={styles.counts}>

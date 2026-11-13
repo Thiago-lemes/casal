@@ -31,7 +31,14 @@
   max-width: 2.25rem;
   background: var(--color-line);
   border-radius: var(--radius-s);
-  transition: height var(--dur-base) var(--ease-out);
+  transform-origin: bottom;
+  animation: grow 600ms var(--ease-out) backwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 .bar[data-today] {

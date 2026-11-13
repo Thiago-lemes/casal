@@ -62,6 +62,31 @@
   font-size: var(--text-lg);
 }
 
+.nextTime {
+  position: relative;
+  padding: 0 var(--space-2);
+}
+
+.nextTime[data-soon]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-pill);
+  animation: breathe 2.4s var(--ease-out) infinite;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 .nextTitle {
   font-family: var(--font-display);
   font-weight: 700;

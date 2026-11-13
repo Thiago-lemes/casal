@@ -47,8 +47,16 @@
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--color-text-soft);
-  transition: width var(--dur-base) var(--ease-out);
+  transform-origin: left;
+  animation: fill 800ms var(--ease-out) 300ms backwards;
 }
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 
 .fill[data-tone='attention'] {
   background: var(--color-accent);

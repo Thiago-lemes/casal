@@ -11,8 +11,8 @@
   align-items: center;
   gap: var(--space-3) var(--space-5);
   padding: var(--space-3) var(--space-5);
-  background: #12204a;
-  color: #fff;
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
 }
 
 .brand {

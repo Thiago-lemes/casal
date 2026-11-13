@@ -37,9 +37,7 @@
     "done": "Done today"
   },
   "ring": {
-    "title": "The day",
     "label": "{{done}} of {{total}} reminders for today resolved",
-    "caption": "{{done}} of {{total}} resolved",
     "clear": "Nothing set for today",
     "done": "done"
   },

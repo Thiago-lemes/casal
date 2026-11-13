@@ -99,12 +99,10 @@ describe('literais de cor fora dos tokens', () => {
   /** Marca e tokens: lugares onde um #hex é o certo. */
   const PERMITIDOS = ['design-system/tokens/tokens.css', 'design-system/Logo/Logo.module.css', 'design-system/Logo/Mascot.module.css']
   /**
-   * Dívida conhecida, a limpar nas entregas V1 a V3 da spec do novo visual.
+   * Dívida conhecida (hoje vazia: todos os módulos já usam só papéis de cor).
    * O teste falha se um arquivo daqui ficar limpo (tire-o da lista) ou se um arquivo novo trouxer #hex.
    */
-  const PENDENTES = [
-    'features/admin/Admin.module.css',
-  ]
+  const PENDENTES: string[] = []
 
   function cssFiles(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {

@@ -85,8 +85,50 @@
 }
 
 .link:global(.active) {
-  background: var(--color-inverse);
   color: var(--color-on-inverse);
+}
+
+.items {
+  position: relative;
+}
+
+.link {
+  position: relative;
+  z-index: 1;
+}
+
+/* indicador do item ativo: círculo de 48 px (celular) que desliza entre as casas */
+.items li.slideM,
+.items li.slideD {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 280ms var(--ease-out), opacity var(--dur-base) var(--ease-out);
+}
+
+.items li.slideM {
+  inset: 8px auto auto var(--space-2);
+  width: calc((100% - 2 * var(--space-2)) / var(--n));
+  height: 3rem;
+  transform: translateX(calc(var(--i) * 100%));
+}
+
+.slideM::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-inline: auto;
+  border-radius: var(--radius-pill);
+  background: var(--color-inverse);
+}
+
+.items li.slideD {
+  display: none;
+}
+
+.items li[data-none] {
+  opacity: 0;
 }
 
 .add {
@@ -180,6 +222,20 @@
     display: none !important;
   }
 
+  .items li.slideM {
+    display: none;
+  }
+
+  .items li.slideD {
+    display: block;
+    inset: 0 0 auto 0;
+    width: auto;
+    height: var(--tap);
+    border-radius: var(--radius-pill);
+    background: var(--color-inverse);
+    transform: translateY(calc(var(--i) * (var(--tap) + var(--space-1))));
+  }
+
   .link {
     display: flex;
     align-items: center;
@@ -238,5 +294,46 @@
     width: 100%;
     max-width: 80rem;
     margin-inline: auto;
+  }
+}
+
+/* entrada em cascata: cada bloco da tela sobe 14 px e aparece; 45 ms por posição, 360 ms do 9º em diante */
+.main > * > * {
+  animation: enter var(--dur-enter) var(--ease-out) backwards;
+  animation-delay: 360ms;
+}
+
+.main > * > :nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.main > * > :nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.main > * > :nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.main > * > :nth-child(5) {
+  animation-delay: 180ms;
+}
+
+.main > * > :nth-child(6) {
+  animation-delay: 225ms;
+}
+
+.main > * > :nth-child(7) {
+  animation-delay: 270ms;
+}
+
+.main > * > :nth-child(8) {
+  animation-delay: 315ms;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }

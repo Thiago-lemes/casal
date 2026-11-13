@@ -12,7 +12,7 @@ export function WeekBars({ week }: { week: WeekDay[] }) {
   return (
     <Card title={t('week.title')} aside={<p className={styles.total}>{t('week.total', { count: total })}</p>}>
       <ol className={styles.bars} aria-label={t('week.title')}>
-        {week.map((d) => {
+        {week.map((d, i) => {
           const label = new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' }).format(d.date)
           const full = new Intl.DateTimeFormat(i18n.language, { weekday: 'long' }).format(d.date)
           return (
@@ -21,7 +21,7 @@ export function WeekBars({ week }: { week: WeekDay[] }) {
               <span
                 className={styles.bar}
                 data-today={d.today || undefined}
-                style={{ height: `${Math.max(6, (d.done / max) * 100)}%` }}
+                style={{ height: `${Math.max(6, (d.done / max) * 100)}%`, animationDelay: `${i * 50}ms` }}
                 role="img"
                 aria-label={t('week.day', { day: full, count: d.done })}
               />

@@ -1,7 +1,8 @@
 import { BellRing, FileText, House, LayoutDashboard, ListChecks, Plus, ShoppingCart, Target, Wallet, Calendar } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import type { CSSProperties } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Logo } from '@/design-system'
 import { useMe } from '@/features/auth/hooks'
@@ -39,6 +40,9 @@ const items: Item[] = [
   { to: '/home', key: 'home', icon: House, mobile: true },
 ]
 
+/** O item ativo da rota atual (a Semana, as Notas etc. contam também nas subrotas). */
+const isActive = (item: Item, path: string) => (item.end ? path === item.to : path === item.to || path.startsWith(`${item.to}/`))
+
 /** Moldura do app: barra inferior em pílula no celular, menu lateral plano no desktop; sino e avatar no topo. */
 export function Shell() {
   const { t } = useTranslation()
@@ -47,6 +51,7 @@ export function Shell() {
   const actions = useReminderActions()
   const notices = useNotifications()
   const [bellOpen, setBellOpen] = useState(false)
+  const { pathname } = useLocation()
   const [composing, setComposing] = useState(false)
   const nav = items.filter((i) => household || !i.needsHousehold)
   const partner = household?.members.find((m) => m.id !== me?.id)
@@ -71,12 +76,20 @@ export function Shell() {
   // celular: o "+" ocupa o espaço do meio (3º de 5), antes do 3º item da barra
   const mobileItems = nav.filter((i) => i.mobile)
   const mid = 2
+  const cells = canCompose ? mobileItems.length + 1 : mobileItems.length
+  // posição do item ativo em cada leiaute: o "+" ocupa a 3ª casa da barra do celular
+  const activeDesktop = nav.findIndex((i) => isActive(i, pathname))
+  const activeMobileRaw = mobileItems.findIndex((i) => isActive(i, pathname))
+  const activeMobile = activeMobileRaw < 0 ? -1 : canCompose && activeMobileRaw >= mid ? activeMobileRaw + 1 : activeMobileRaw
 
   return (
     <div className={styles.shell}>
       <nav className={styles.nav} aria-label={t('nav.main')} data-tour="nav">
         <Logo className={styles.brandRail} title={APP_NAME} />
         <ul className={styles.items}>
+          {/* o indicador desliga até o item tocado (transform); um por leiaute, porque o celular tem o "+" no meio */}
+          <li aria-hidden="true" className={styles.slideM} data-none={activeMobile < 0 || undefined} style={{ '--i': Math.max(activeMobile, 0), '--n': Math.max(cells, 1) } as CSSProperties} />
+          <li aria-hidden="true" className={styles.slideD} data-none={activeDesktop < 0 || undefined} style={{ '--i': Math.max(activeDesktop, 0) } as CSSProperties} />
           {nav.flatMap((item) => {
             const cell = link(item)
             return canCompose && item.mobile && mobileItems.indexOf(item) === mid

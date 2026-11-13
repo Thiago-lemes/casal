@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Button, Card, EmptyState, Ring, Skeleton } from '@/design-system'
@@ -33,6 +33,11 @@ export function TodayPage() {
   const finance = useModuleEnabled('finance', Boolean(household))
   const goals = useModuleEnabled('goals', Boolean(household))
   const [composing, setComposing] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 30_000)
+    return () => window.clearInterval(id)
+  }, [])
 
   const all = reminders.data
   const pending = useMemo(
@@ -53,6 +58,8 @@ export function TodayPage() {
   const progressTotal = stats.progress === null ? 0 : dueTotal
   // o "próximo": o lembrete mais cedo que cabe a esta pessoa resolver
   const next = pending.find((r) => r.recipient_id === me.id)
+  // o único movimento contínuo do app: só quando faltam 15 minutos ou menos
+  const soon = next !== undefined && new Date(next.remind_at).getTime() - now <= 15 * 60_000
 
   return (
     <>
@@ -81,7 +88,7 @@ export function TodayPage() {
       </header>
 
       {next && (
-        <Card tone="hot" title={t('next.label')} className={styles.next} aside={<span className={styles.nextTime}>{formatTime(next.remind_at, i18n.language, me.timezone)}</span>}>
+        <Card tone="hot" title={t('next.label')} className={styles.next} aside={<span className={styles.nextTime} data-soon={soon || undefined}>{formatTime(next.remind_at, i18n.language, me.timezone)}</span>}>
           <p className={styles.nextTitle}>{next.body}</p>
           <div className={styles.nextActions}>
             <Button variant="primary" tone="onAccent" loading={actions.resolve.isPending} onClick={() => actions.resolve.mutate(next.id, { onSuccess: () => void actions.refresh() })}>

@@ -485,7 +485,10 @@ Tomadas em 13 de novembro de 2026: seguir a recomendação de cada ponto que est
 | V0. Tokens, fontes e tema | **Feita** em 13 de novembro de 2026 (detalhes abaixo) |
 | V1. Componentes do design-system | **Feita** em 13 de novembro de 2026 (detalhes abaixo) |
 | V2. Shell e topo | **Feita** em 13 de novembro de 2026 (detalhes abaixo; conferência visual pendente) |
-| V3 a V6 | A fazer |
+| V3. Telas (a, b, c) | **Feita no nível de tokens e componentes** em 13 de novembro de 2026; o refinamento de layout tela a tela contra o canvas está pendente (detalhes abaixo) |
+| V4. Sino de avisos, Fase A | **Feita** em 13 de novembro de 2026 |
+| V5. Movimento | **Feita** em 13 de novembro de 2026 (menos o salto do "pop" do selo do sino) |
+| V6. Revisão final | **Feita** em 13 de novembro de 2026, sem leitor de tela nem navegador |
 
 O que a V0 entregou:
 
@@ -520,3 +523,13 @@ O que a V2 entregou:
 - Shell e `UserMenu` sem apelidos legados nem `#hex` (`Shell.module.css` já não estava na lista de pendências do teste). Chaves novas em pt-BR e en: `nav.reminders|shopping|notes|newReminder` e `notifications.*`.
 - Testes: `NotificationBell.test.tsx` (3). Suíte do frontend: 57 arquivos, 478 testes, `tsc` e `vite build` passando.
 - **Pendente:** conferir no navegador (sem ferramenta nesta sessão), em especial a barra do celular, o menu lateral entre 768 e 1100 px e o foco por teclado. A rota `/dev/design` também não foi aberta.
+
+O que a V3 a V6 entregaram (e o que ficou de fora):
+
+- **Cabeçalhos das telas:** o "campo de cor" (`hero`) saiu de todas as páginas; o `h1` é Space Grotesk de 28/34 px. Todos os apelidos legados de cor e `--text-date` saíram de `tokens.css` e dos módulos; nenhum módulo CSS tem `#hex` (a lista de pendências do teste ficou vazia).
+- **Entrar:** formulário com botão `large` e painel laranja de 40 px de raio no desktop (chamada em `auth.tagline*`). **Hoje:** data com `--text-day`, `Ring` (feitos/total) no lugar do `DayRing` e card "próximo" (`hot`) com Feito e Adiar 1 h. **Novo lembrete:** frase "{parceiro} recebe o aviso…" e botão grande. **Lembretes:** linhas em tile, atraso em `danger`.
+- **Tarefas e Compras:** `Check` no lugar dos botões de baixa (agora `role="checkbox"`; testes ajustados), avatar do responsável por tom. **Casa:** par de avatares no topo. **Perfil:** tile Aparência com tema em chips e a chave **Menos movimento**. Metas e Finanças: faixas de progresso no tom novo.
+- **Sino (V4):** `app/notifications/` deriva seis tipos de aviso (mais "venceu", para conta atrasada) das consultas existentes, com lido por pessoa em `casal.notif.read.<id>` (últimos 200). O painel usa o `Dialog` (folha no celular, diálogo central no desktop): **não há popover** porque o projeto não tem `@radix-ui/react-popover` e não entrou dependência nova. Testes em `derive.test.ts` cobrem o que entra e o que não entra (o que a pessoa criou para o parceiro, conta paga, sem parceiro). O teste com dois parceiros no mesmo casal não existe no cliente porque ele só recebe o que a API já filtrou; vale só pela API.
+- **Movimento (V5):** cascata de 500 ms nos blocos de cada tela, troca de tema em 320 ms, barras que crescem da base, faixas que enchem da esquerda, indicador do menu que desliza (280 ms), pulso do horário do "próximo" só nos últimos 15 min; "menos movimento" também zera atrasos.
+- **Fora, de propósito ou por falta de dado:** o "pop" do selo do sino ao aumentar; "A semana dos dois" com duas séries (adiado); filtro "Enviados" em Lembretes; abas e blocos de Finanças, Semana (grade de sete dias), Notas (nota aberta ao lado) e Metas reorganizados como no canvas; chips "Adiar" por linha em Lembretes. Esses pontos pedem conferência lado a lado com o canvas, que não foi possível sem navegador.
+- Verificado: 58 arquivos, 485 testes, `tsc` e `vite build` passando.
